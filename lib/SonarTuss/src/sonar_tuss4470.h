@@ -68,6 +68,20 @@
 #define SONAR_PIN_O4    -1      // comparator OUT_4 (MCPWM capture): not in the 12-core mast cable (one echo
                                 // wire = VOUT). Pod board v0.3: GPIO32 (build flag). Heltec V3: none
 #endif
+// D220: the phase wire. Shield D3 = TUSS4470 OUT3, the zero-cross comparator output (the carrier's phase, D218),
+// through 2.2 kohm at the shield end (OUT pins: +-1 mA, no short-circuit protection) to this pin. RESERVED ONLY:
+// nothing reads it yet and ZC_CONFIG keeps the comparator off, so the wire is inert; never drive this pin.
+// Heltec V3 hub / LoRa tip-up: GPIO26 (free there; on the chalet box it gates the GPS, and a chalet has no shield).
+// WROOM DevKit V1: GPIO32 (free; three header pins away from VP, the echo ADC). Pod v0.3 uses 32 for OUT_4: none there.
+#ifndef SONAR_PIN_O3
+#if defined(WIFI_LoRa_32_V3) || defined(BOARD_HELTEC_V3)
+#define SONAR_PIN_O3    26
+#elif defined(BOARD_ESP32WROOM) && SONAR_PIN_O4 != 32
+#define SONAR_PIN_O3    32
+#else
+#define SONAR_PIN_O3    -1
+#endif
+#endif
 // D181: the 30 V build's converter enable wire, one build flag (tools/flash.py --gate). SONAR_EN_WIRE=1 = a wire goes
 // from this board's enable GPIO to the XL6009's enable pin (chip pin 2, cut free of its pad: the module ties it to VIN).
 // Heltec V3: GPIO40 (free: not LoRa, OLED, CardKB 41/42, nor a sonar pin). WROOM DevKit V1: GPIO13 (free RTC GPIO; 33 is

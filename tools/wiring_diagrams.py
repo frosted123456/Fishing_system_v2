@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Draws the wiring pictures of the README (D181): the 30 V drive build with the converter enable wire.
+"""Draws the wiring pictures of the README (D181): the 30 V drive build with the converter enable wire, and (D220) the
+phase wire from the shield's D3 (TUSS4470 OUT3).
 
     python tools/wiring_diagrams.py            -> images/wiring_heltec_v3_shield002.png
                                                   images/wiring_wroom_shield002.png
@@ -17,6 +18,7 @@ from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RED, ORANGE, PURPLE, BLUE, GREEN, BLACK, GREY, PINK = "#c62828", "#e65100", "#6a1b9a", "#1565c0", "#2e7d32", "#222222", "#555555", "#ad1457"
+TEAL = "#00838f"   # D220: the phase wire (shield D3 = TUSS4470 OUT3, zero-cross output)
 # D216: the real wire colours of the ESP32 <-> shield harness (Frank's sheet, 22 Nov 2026), same on the Heltec and the WROOM,
 # in shield order D13 SCLK, D12 SDO, D11 SDI, D10 NCS, D8 IO1, D9 IO2, A0 VOUT. GND is the black wire.
 HARNESS = [("red", "#d32f2f"), ("orange", "#f57c00"), ("blue", "#1976d2"), ("green", "#388e3c"), ("purple", "#7b1fa2"),
@@ -76,8 +78,9 @@ BOARDS = {
         sub="Heltec WiFi LoRa 32 V3 + TUSS4470 shield 002, 30 V drive build with the converter enable wire (README 4.4.6)",
         mcu=("Heltec WiFi LoRa 32 V3", "ESP32-S3, LoRa SX1262, OLED, 36 pins"),
         left=[("3V3 pin (fed)", ORANGE), ("GND", BLACK), ("GPIO4 hole", GREEN), ("GPIO2 VBAT", RED), ("GPIO5 button", GREEN)],
-        notes=["GPIO0 PRG (screen)", "JST: nothing (no LiPo)", "LED 35, buzzer 7", "LoRa 8-14, OLED 17/18/21", "USB-C: flash / charge"],
+        notes=["GPIO0 PRG (screen)", "JST: nothing (no LiPo)", "LED 35, buzzer 7", "USB-C: flash / charge", "LoRa 8-14, OLED 17/18/21"],
         en="GPIO40 conv. enable",
+        phase="GPIO26 phase",
         right=["GPIO47 SCLK", "GPIO33 MISO", "GPIO48 MOSI", "GPIO34 NCS", "GPIO38 IO1", "GPIO39 IO2 burst", "GPIO6 echo"],
         hall=("Own hole sensor", "reed or Hall latch (REED_PIN 4)", "VDD ← VBAT (Hall only; 3.5 V min)", "OUT → GPIO4",
               "reed: GPIO4 to GND. US1881: 1 VDD, 2 GND, 3 OUT"),
@@ -88,6 +91,7 @@ BOARDS = {
               (GREY, "A0 / VOUT must stay below ~3.1 V at GPIO6. Twist the A0 wire with its own GND wire. Battery read = the 2:1 divider on GPIO2, not the onboard VBAT_Read."),
               (GREY, "XL6009: set 31.5 V with a meter before wiring anything. Wire A into the J4 middle pin only. Wire B never without the DB107 + 1N4148 (VDRV must stay below VPWR)."),
               (GREY, "Enable wire: the module ties chip pin 2 (EN) to VIN. Cut that pin free of its pad, lift it, solder a thin wire (30 AWG) from the pin to GPIO40. No resistor."),
+              (GREY, "Phase wire (new): shield D3 (OUT3) through 2.2 kΩ, soldered at the shield end, to GPIO26. An input only: nothing reads it yet, and it changes nothing until a firmware does."),
               (GREY, "Flash: python tools/flash.py hub --id N --sonar --gate (or sensor_lora). Check: web page, Settings, Advanced, Wiring check: \"Converter enable wire OK\"."),
               (GREY, "20 V build instead: MT3608 at 21.5 V into the J4 middle pin, no wire B, no enable wire, flash without --gate. Same pins otherwise.")]),
     "wroom": dict(
@@ -98,6 +102,7 @@ BOARDS = {
         left=[("3V3 pin (input)", ORANGE), ("GND", BLACK), ("GPIO27 Hall", GREEN), ("GPIO34 VBAT sense", RED), ("GPIO33 arming button", GREEN)],
         notes=["GPIO2 LED (on board)", "USB: flashing only"],
         en="D13 conv. enable",
+        phase="D32 phase",
         right=["D18 SCLK", "D19 MISO", "D23 MOSI", "D5 NCS", "D26 IO1", "D25 IO2 burst", "VP = GPIO36 echo"],
         hall=("Hall latch US1881", "spool shaft, 4 alternating magnets", "VDD ← VBAT (3.5-24 V spec)", "OUT → GPIO27",
               "US1881: 1 VDD (pack), 2 GND, 3 OUT open drain"),
@@ -108,16 +113,17 @@ BOARDS = {
               (GREY, "ESP32 fed on its 3V3 pin. Pack switch OFF while USB is plugged: the devkit's own regulator drives the same 3V3 rail."),
               (GREY, "XL6009: set 31.5 V with a meter before wiring anything. Wire A into the J4 middle pin only. Wire B never without the DB107 + 1N4148 (VDRV must stay below VPWR)."),
               (GREY, "Enable wire: the module ties chip pin 2 (EN) to VIN. Cut that pin free of its pad, lift it, solder a thin wire (30 AWG) from the pin to D13 (GPIO13). No resistor."),
+              (GREY, "Phase wire (new): shield D3 (OUT3) through 2.2 kΩ, soldered at the shield end, to D32 (GPIO32). An input only: nothing reads it yet, and it changes nothing until a firmware does."),
               (GREY, "Flash: python tools/flash.py tipup_wroom --id N --sonar --gate. The 30 V build and the enable wire are proven on the Heltec hub; not yet tried on a WROOM."),
               (GREY, "20 V build instead: MT3608 at 21.5 V into the J4 middle pin, no wire B, no enable wire, flash without --gate. Same pins otherwise.")]),
 }
 
 
 def board_sheet(cfg, out_dir):
-    s = Sheet(1600, 2180)
+    s = Sheet(1600, 2210)
     s.text(800, 34, cfg["title"], "#111111", 25, "center", weight="bold")
     s.text(800, 70, cfg["sub"], GREY, 12.5, "center")
-    s.text(800, 93, "Red = pack 3.6-5.4 V    orange = 3.3 V    purple = 31.5 V drive    pink = converter enable    black = GND", GREY, 12.5, "center")
+    s.text(800, 93, "Red = pack 3.6-5.4 V    orange = 3.3 V    purple = 31.5 V drive    pink = converter enable    teal = phase (OUT3)    black = GND", GREY, 12.5, "center")
     s.text(800, 114, "ESP32 ↔ shield harness: drawn in the real wire colours, each wire named. GND = the black wire of the harness.", INK, 12.5, "center", weight="bold")
 
     # ---- supply ----
@@ -142,12 +148,19 @@ def board_sheet(cfg, out_dir):
         name, col = HARNESS[i]
         s.cable(660, 820, row(i + 1), col, name)
         s.pin(820, row(i + 1), lab, INK, "l"); s.dot(660, row(i + 1), col); s.dot(820, row(i + 1), col)
+    if cfg.get("phase"):                        # D220: OUT3 (zero-cross = the carrier's phase) on its own new wire
+        y = row(8)
+        s.wire([(660, y), (820, y)], TEAL, 4.5)
+        s.pin(660, y, cfg["phase"], TEAL, "r"); s.pin(820, y, "D3 OUT3 phase", TEAL, "l")
+        s.chip(752, y, 62, 26, "2.2 kΩ", TEAL)
+        s.text(740, y - 24, "new wire", INK, 11.5, "center", weight="bold")
+        s.text(740, y + 24, "resistor at the shield end", TEAL, 10.5, "center")
     Y5, YG, YJ, YC = row(9), row(10), row(11), row(12)
     s.pin(1140, Y5, "\"5V\" pin ← 3.3 V", ORANGE, "r"); s.pin(1140, YG, "GND", BLACK, "r")
     s.pin(1140, YJ, "J4 middle pin ← wire A", PURPLE, "r"); s.pin(1140, YC, "C6 pad nearer the chip ← wire B", PURPLE, "r", 12.5)
     s.text(832, YC + 38, "no jumper on J4", GREY, 11.5)
     s.text(832, YC + 64, "bleed 47-100 kΩ across C6", PURPLE, 11.5)
-    s.text(832, YC + 90, "D2 D3 VIN XT30: unused", GREY, 11.5)
+    s.text(832, YC + 90, "D2 VIN XT30: unused", GREY, 11.5)
     SB = MY + 680                                # shield bottom
     s.dot(980, SB, GREEN); s.text(994, SB + 24, "XDCR header", GREEN, 12)
     s.box(820, SB + 60, 320, 110, GREEN, "#f0f5ef", "Transducer", "200 kHz", 20)

@@ -225,7 +225,8 @@ Wire colours: the harness between the ESP32 and the shield (rows 2 to 9). Same c
 | 9 | VP (GPIO36) | A0 | **Brown** | VOUT echo. Twist with its own GND wire |
 | 10 | - | **J4 middle pin**, no jumper on J4 | - | Boost output + (wire A): XL6009 at 31.5 V, or MT3608 at 21.5 V. Boost GND to shield GND |
 | 11 | - | **C6, the pad nearer the TUSS4470** | - | 30 V build only: wire B from the XL6009 output through DB107 + 1N4148, and the bleed resistor across C6 (4.4.6) |
-| - | not wired | D2, D3, RESET, AREF, 3.3V, VIN | - | |
+| 12 | D32 (GPIO32) | **D3**, through **2.2 kΩ** soldered at the shield end | new wire | OUT3 zero-cross = the phase of the echo (4.4.7). Input only; not read by the firmware yet |
+| - | not wired | D2, RESET, AREF, 3.3V, VIN | - | |
 
 Other WROOM connections:
 
@@ -236,6 +237,7 @@ Other WROOM connections:
 | GPIO34 | 2:1 divider from the pack |
 | GPIO2 | LED (on the DevKit) |
 | D13 (GPIO13) | 30 V build: converter enable wire to the XL6009's chip pin 2 (4.4.6). Flash with `--gate`. Not yet tried on a WROOM |
+| D32 (GPIO32) | Phase wire from shield D3 through 2.2 kΩ (4.4.7) |
 
 #### 4.4.2 Heltec V3 + shield 002 (hub, LoRa tip-up)
 
@@ -256,7 +258,8 @@ Wire colours: the harness between the ESP32 and the shield (rows 2 to 9). Same c
 | 9 | GPIO6 | A0 | **Brown** | VOUT echo. Twist with its own GND wire |
 | 10 | - | **J4 middle pin**, no jumper on J4 | - | Boost output + (wire A): XL6009 at 31.5 V, or MT3608 at 21.5 V. Boost input from the pack |
 | 11 | - | **C6, the pad nearer the TUSS4470** | - | 30 V build only: wire B from the XL6009 output through DB107 + 1N4148, and the bleed resistor across C6 (4.4.6) |
-| - | not wired | D2, D3, RESET, AREF, 3.3V, VIN | - | |
+| 12 | GPIO26 | **D3**, through **2.2 kΩ** soldered at the shield end | new wire | OUT3 zero-cross = the phase of the echo (4.4.7). Input only; not read by the firmware yet |
+| - | not wired | D2, RESET, AREF, 3.3V, VIN | - | |
 
 Other Heltec connections:
 
@@ -268,6 +271,7 @@ Other Heltec connections:
 | GPIO2 | 2:1 divider from the pack (not the onboard VBAT pin) |
 | GPIO7 | Buzzer (optional on a hub) |
 | GPIO40 | 30 V build: converter enable wire to the XL6009's chip pin 2 (4.4.6). Flash with `--gate` |
+| GPIO26 | Phase wire from shield D3 through 2.2 kΩ (4.4.7). Hubs and LoRa tip-ups only: on the chalet box GPIO26 switches the GPS |
 
 Turn the pack off when USB is plugged in.
 
@@ -405,6 +409,27 @@ from the hub; `TUNE` runs on the Heltec only.
 Limits: chip 36 V max (40 V absolute), C6 rated 40 V, XL6009 output caps often 35 V: stay at **31.5 V**.
 Back to 20 V: `vmode 0` **and** unplug wire B (with wire B in place VDRV stays ~30 V; safe, not 20 V).
 The XL6009 must still make ≥ 29 V on a half-used pack; if not, keep the MT3608 at 12 V in front of it.
+
+#### 4.4.7 Phase wire (OUT3)
+
+One more wire between the shield and the ESP32, for the phase of the echo. Nothing reads it yet: it is there so the
+boxes do not have to be opened again when the firmware comes.
+
+| | WROOM tip-up | Heltec hub / LoRa tip-up |
+|---|---|---|
+| Shield end | **D3** (TUSS4470 OUT3, zero-cross output) | **D3** |
+| In series | **2.2 kΩ**, soldered at the shield end | **2.2 kΩ**, at the shield end |
+| ESP32 end | **D32** (GPIO32) | **GPIO26** |
+
+1. Solder the 2.2 kΩ resistor to the shield's D3, the wire to the other leg, heat-shrink over it. The resistor is
+   not optional: the TUSS4470 outputs are rated 1 mA and have no short-circuit protection.
+2. Keep this wire away from the brown A0 / VOUT wire and its twisted ground: once switched on it carries a 200 kHz
+   square wave, the echo wire carries millivolts.
+3. Any firmware of today can stay on the board: the pin is a plain input and the chip's zero-cross output is
+   switched off (it rests at one level).
+
+OUT4 (shield D2, the echo comparator) is a different signal and stays unwired. A chalet box never gets this wire: its
+GPIO26 switches the GPS.
 
 ### 4.5 Bench check
 
