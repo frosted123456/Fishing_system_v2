@@ -1,6 +1,8 @@
 // Pack hours on the board (D205): the counter of lib/IceMesh/src/pack_hours.h kept in NVS ("pack" / "s").
 // Shared by the hub (lora_node) and the tip-up (sensor_node). Mark a new pack: hold the arming button while switching
-// the pack on, until the LED blinks 3 times (~3 s), or type PACK NEW (serial or the bench page). PACK shows the count.
+// the pack on, until the LED blinks 3 times (~3 s), then let go; or type PACK NEW (serial or the bench page). PACK shows
+// the count. On a Heltec (hub, LoRa tip-up) the same button held on to 8 s is the firmware update mode: there the hold is
+// timed once, in otaBootCheck() (src/lora_node/ota_update.cpp, D219), and main.cpp asks otaBootPackGesture().
 #pragma once
 #include <Arduino.h>
 #include <Preferences.h>

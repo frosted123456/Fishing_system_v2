@@ -17,6 +17,11 @@ from matplotlib.patches import FancyBboxPatch, Polygon, Rectangle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RED, ORANGE, PURPLE, BLUE, GREEN, BLACK, GREY, PINK = "#c62828", "#e65100", "#6a1b9a", "#1565c0", "#2e7d32", "#222222", "#555555", "#ad1457"
+# D216: the real wire colours of the ESP32 <-> shield harness (Frank's sheet, 22 Nov 2026), same on the Heltec and the WROOM,
+# in shield order D13 SCLK, D12 SDO, D11 SDI, D10 NCS, D8 IO1, D9 IO2, A0 VOUT. GND is the black wire.
+HARNESS = [("red", "#d32f2f"), ("orange", "#f57c00"), ("blue", "#1976d2"), ("green", "#388e3c"), ("purple", "#7b1fa2"),
+           ("yellow", "#fbc02d"), ("brown", "#6d4c41")]
+INK = "#1a1a1a"
 
 
 class Sheet:
@@ -34,6 +39,12 @@ class Sheet:
                                          ls=(0, (6, 4)) if dashed else "-", zorder=2))
         if title: self.text(x + w / 2, y + 25, title, color, tsize, "center", weight="bold")
         if sub: self.text(x + w / 2, y + 54, sub, "#333333", 13.5, "center")
+
+    def cable(self, x0, x1, y, color, name):
+        """A harness wire in its real colour (thin dark edge so yellow shows on white), its colour named above it."""
+        self.ax.plot([x0, x1], [y, y], color="#333333", lw=7.5, solid_capstyle="round", zorder=3)
+        self.ax.plot([x0, x1], [y, y], color=color, lw=5.5, solid_capstyle="round", zorder=3.1)
+        self.text((x0 + x1) / 2, y - 12, name, INK, 11.5, "center", weight="bold")
 
     def wire(self, pts, color, lw=3.5, z=3):
         self.ax.plot([p[0] for p in pts], [p[1] for p in pts], color=color, lw=lw, solid_capstyle="round", solid_joinstyle="round", zorder=z)
@@ -107,6 +118,7 @@ def board_sheet(cfg, out_dir):
     s.text(800, 34, cfg["title"], "#111111", 25, "center", weight="bold")
     s.text(800, 70, cfg["sub"], GREY, 12.5, "center")
     s.text(800, 93, "Red = pack 3.6-5.4 V    orange = 3.3 V    purple = 31.5 V drive    pink = converter enable    black = GND", GREY, 12.5, "center")
+    s.text(800, 114, "ESP32 ↔ shield harness: drawn in the real wire colours, each wire named. GND = the black wire of the harness.", INK, 12.5, "center", weight="bold")
 
     # ---- supply ----
     s.box(60, 125, 300, 140, RED, "#faf0ee", "3 x L91 lithium AA", "holder switch in series", 20)
@@ -124,11 +136,12 @@ def board_sheet(cfg, out_dir):
     for i, (lab, col) in enumerate(cfg["left"]): s.pin(260, row(i), lab, col, "l")
     for i, lab in enumerate(cfg["notes"]): s.pin(260, row(len(cfg["left"]) + i), lab, GREY, "l")
     s.pin(660, row(0), cfg["en"], PINK, "r")
-    for i, lab in enumerate(cfg["right"]): s.pin(660, row(i + 1), lab, GREEN if "echo" in lab else BLUE, "r")
+    for i, lab in enumerate(cfg["right"]): s.pin(660, row(i + 1), lab, INK, "r")
     s.box(820, MY, 320, 680, GREEN, "#f0f5ef", "Shield 002", "JP3 + JP4 = 200 kHz", 20)
     for i, lab in enumerate(["D13 SCLK", "D12 SDO", "D11 SDI", "D10 NCS", "D8 IO1", "D9 IO2", "A0 VOUT"]):
-        col = GREEN if lab.startswith("A0") else BLUE
-        s.pin(820, row(i + 1), lab, col, "l"); s.wire([(660, row(i + 1)), (820, row(i + 1))], col)
+        name, col = HARNESS[i]
+        s.cable(660, 820, row(i + 1), col, name)
+        s.pin(820, row(i + 1), lab, INK, "l"); s.dot(660, row(i + 1), col); s.dot(820, row(i + 1), col)
     Y5, YG, YJ, YC = row(9), row(10), row(11), row(12)
     s.pin(1140, Y5, "\"5V\" pin ← 3.3 V", ORANGE, "r"); s.pin(1140, YG, "GND", BLACK, "r")
     s.pin(1140, YJ, "J4 middle pin ← wire A", PURPLE, "r"); s.pin(1140, YC, "C6 pad nearer the chip ← wire B", PURPLE, "r", 12.5)
@@ -164,6 +177,8 @@ def board_sheet(cfg, out_dir):
     s.wire([(880, 240), (RG, 240), (RG, BG), (150, BG), (150, row(1)), (260, row(1))], BLACK, 4.5)
     s.wire([(880, 435), (960, 435), (960, 240)], BLACK, 4.5); s.dot(960, 240, BLACK)
     s.wire([(RG, YG), (1140, YG)], BLACK, 4.5); s.dot(RG, YG, BLACK)
+    s.text((RG + 1140) / 2, YG - 12, "black", INK, 11.5, "center", weight="bold")
+    s.text(155, row(1) - 12, "black", INK, 11.5, "left", weight="bold")
     s.wire([(150, HY + 120), (260, HY + 120)], BLACK, 3.5); s.dot(150, HY + 120, BLACK)
     s.wire([(880, 200), (RO, 200), (RO, BO), (120, BO), (120, row(0)), (260, row(0))], ORANGE, 4.5)
     s.wire([(RO, Y5), (1140, Y5)], ORANGE, 4.5); s.dot(RO, Y5, ORANGE)

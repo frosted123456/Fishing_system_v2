@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Flash one board of the ice-fishing system with one command (tools/flash.html builds the command for you).
 
-    python tools/flash.py <purpose> --id N [--name "Pointe"] [--port COM7] [--sonar] [--gate] [--bench] [--build-only] [--ota-out FOLDER]
+    python tools/flash.py <purpose> --id N [--name "Pointe"] [--port COM7] [--sonar] [--gate] [--bench] [--build-only]
+    python tools/flash.py --env <name> [--port COM7]        re-flash a board already in devices.ini
+    python tools/flash.py --env <name> --ota-send           no cable: build, then send to the board's update page from this PC
+    python tools/flash.py --env <name> --ota-out FOLDER     no cable: build and save the update file (to send from a phone)
+    python tools/flash.py --list                            the boards in devices.ini
 
 purpose: chalet | hub | relay | sensor_lora | tipup_c3 | tipup_wroom
 The board is written to devices.ini (your fleet: one [env:...] per physical board, kept in git) and
-PlatformIO builds + uploads that env. Re-flash the same board later: python tools/flash.py --env <name> --port COM7
+PlatformIO builds + uploads that env.
 """
-import argparse, datetime, os, re, shutil, subprocess, sys
+import argparse, datetime, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request, uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INI = os.path.join(ROOT, "devices.ini")
@@ -38,17 +42,95 @@ def write_ini(env, text):
     old = open(INI, encoding="utf-8").read() if os.path.exists(INI) else "; Your boards, one env each (written by tools/flash.py; edit by hand if you like).\n; platformio.ini loads this file (extra_configs).\n"
     pat = re.compile(r"\[env:%s\]\n(?:(?!\[env:).*\n?)*" % re.escape(env))
     # D170: flags added by hand to this board (e.g. -D SONAR_PIN_BOOST=40) and comment lines survive a re-flash: every
-    # line of the old block whose -D key the tool does not write itself is kept at the end of the new block
+    # line of the old block whose -D key the tool does not write itself is kept at the end of the new block. A comment
+    # stays with the flag under it: above the kept flag, or above the tool's own line for that flag (review 2026-12-12:
+    # the comments used to pile up at the end, away from the flag they explain).
     m = pat.search(old)
     if m:
         key = lambda l: (re.match(r"\s*'?-D\s*([A-Za-z0-9_]+)", l) or [None, None])[1]
-        mine = {key(l) for l in text.splitlines()}
-        keep = [l for l in m.group(0).splitlines()[1:] if l.strip() and not l.startswith(("extends", "build_flags")) and (l.lstrip().startswith(";") or (key(l) and key(l) not in mine))]
-        if keep: text = text.rstrip("\n") + "\n" + "\n".join(keep) + "\n"
-    new = pat.sub(text, old) if pat.search(old) else old.rstrip("\n") + "\n\n" + text
+        lines = text.rstrip("\n").splitlines()
+        mine = {key(l) for l in lines}
+        pending, extra = [], []
+        for l in m.group(0).splitlines()[1:]:
+            if not l.strip() or l.startswith(("extends", "build_flags")): continue
+            if l.lstrip().startswith(";"): pending.append(l); continue
+            k = key(l)
+            if k and k in mine:
+                at = next(i for i, x in enumerate(lines) if key(x) == k)
+                lines[at:at] = pending
+            elif k: extra += pending + [l]
+            pending = []
+        text = "\n".join(lines + extra + pending) + "\n"
+    # the block is put back as plain text (a lambda: no backslash rules) and keeps one empty line before the next env
+    new = pat.sub(lambda _m: text.rstrip("\n") + "\n\n", old).rstrip("\n") + "\n" if m else old.rstrip("\n") + "\n\n" + text
     if new != old:
         open(INI, "w", encoding="utf-8").write(new)
-        print("devices.ini: [env:%s] %s" % (env, "updated" if pat.search(old) else "added"))
+        print("devices.ini: [env:%s] %s" % (env, "updated" if m else "added"))
+
+def fleet():
+    """The boards of devices.ini: [(env, id, name, extends)], in file order."""
+    if not os.path.exists(INI): return []
+    out = []
+    for m in re.finditer(r"\[env:([^\]]+)\]\n((?:(?!\[env:).*\n?)*)", open(INI, encoding="utf-8").read()):
+        body = m.group(2)
+        i = re.search(r"NODE_ID=(\d+)", body); n = re.search(r'NODE_NAME=\\?"([^"\\]*)', body); e = re.search(r"extends\s*=\s*env:(\S+)", body)
+        out.append((m.group(1), int(i.group(1)) if i else 0, n.group(1) if n else "", e.group(1) if e else ""))
+    return out
+
+def run_pio(cmd):
+    """PlatformIO, with a plain message when it is not on the PATH (the usual first-time stop)."""
+    print("> " + " ".join(cmd))
+    try:
+        return subprocess.call(cmd, cwd=ROOT)
+    except FileNotFoundError:
+        print("\n! PlatformIO ('pio') was not found. Either run this from the PlatformIO terminal in VS Code\n"
+              "  (PlatformIO icon > Quick Access > Miscellaneous > PlatformIO Core CLI), or install it: python -m pip install platformio")
+        return 127
+
+TAG_RE = re.compile(rb"ICEFW1:R[A-Z_0-9]+:N[0-9]+:")
+def file_tags(data): return sorted(set(m.group(0).decode() for m in TAG_RE.finditer(data)))
+
+def ota_send(path, url, force=False, wait_s=180):
+    """D219: send an update file to a board in update mode from this PC (same checks as its page). True = written."""
+    data = open(path, "rb").read()
+    tags = file_tags(data)
+    url = url.rstrip("/")
+    print("\nSending without the cable:")
+    print("  1. Put the board in update mode (chalet page: Settings > Advanced > Firmware update; or serial OTA;")
+    print("     or hold its arming button 8 s while switching it on).")
+    print("  2. Join its Wi-Fi from this PC: <network>-Hub<N>-UPDATE (same password as the other hotspots).")
+    print("Waiting for %s (up to %d s, Ctrl+C to stop) ..." % (url, wait_s))
+    info, t0 = None, time.time()
+    while info is None:
+        try:
+            info = json.loads(urllib.request.urlopen(url + "/info", timeout=4).read().decode())
+        except (urllib.error.URLError, OSError, ValueError):
+            if time.time() - t0 > wait_s:
+                print("! No update page at %s. Is this PC on the board's -UPDATE Wi-Fi? The file is kept: %s" % (url, path)); return False
+            time.sleep(2)
+    print("Board: %s, node %s, tag %s" % (info.get("name", "?"), info.get("node", "?"), info.get("tag", "?")))
+    if info.get("tag") not in tags and not force:
+        print("! This file is built for %s, the board is %s. Nothing sent. (--ota-force sends it anyway: the board then takes the file's ID and role.)"
+              % (", ".join(tags) if tags else "no board at all (no tag)", info.get("tag", "?"))); return False
+    if info.get("room") and len(data) > int(info["room"]):
+        print("! The file (%d bytes) is larger than the board's spare slot (%s bytes). Nothing sent." % (len(data), info["room"])); return False
+    bnd = "----icefw" + uuid.uuid4().hex
+    body = (("--%s\r\nContent-Disposition: form-data; name=\"fw\"; filename=\"%s\"\r\nContent-Type: application/octet-stream\r\n\r\n"
+             % (bnd, os.path.basename(path))).encode() + data + ("\r\n--%s--\r\n" % bnd).encode())
+    req = urllib.request.Request("%s/update?force=%d&size=%d" % (url, 1 if force else 0, len(data)), data=body, method="POST",
+                                 headers={"Content-Type": "multipart/form-data; boundary=" + bnd, "Content-Length": str(len(body))})
+    print("Sending %.2f MB ..." % (len(data) / 1048576.0))
+    try:
+        ans = json.loads(urllib.request.urlopen(req, timeout=180).read().decode())
+    except urllib.error.HTTPError as e:
+        try: ans = json.loads(e.read().decode())
+        except ValueError: ans = {"ok": False, "error": "HTTP %d" % e.code}
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        print("! Connection lost while sending (%s). Reload %s in a browser: if it opens, nothing was changed; run the command again." % (e, url)); return False
+    if ans.get("ok"):
+        print("Done: %s bytes written. The board restarts on the new firmware; put this PC back on its usual Wi-Fi." % ans.get("bytes", "?"))
+        print("If the new firmware does not stay up 90 s in three starts, the board returns to the old one by itself."); return True
+    print("! Refused by the board: %s. Nothing was changed." % ans.get("error", "no reason given")); return False
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -62,11 +144,29 @@ def main():
     ap.add_argument("--env", help="re-flash an env already in devices.ini")
     ap.add_argument("--build-only", action="store_true")
     ap.add_argument("--ota-out", metavar="FOLDER", help="build only, and copy the firmware file for the cable-free update (D148) into FOLDER as <env>_<date>_<time>.bin")
+    ap.add_argument("--ota-send", action="store_true", help="no cable, one command: build, save the update file (--ota-out, default firmware_updates) and send it to the board's update page from this PC, which must be on the board's -UPDATE Wi-Fi")
+    ap.add_argument("--ota-url", default="http://192.168.4.1", help="address of the update page for --ota-send (default: %(default)s)")
+    ap.add_argument("--ota-force", action="store_true", help="with --ota-send: send a file built for another board anyway")
+    ap.add_argument("--ota-file", metavar="FILE", help="with --ota-send: send this update file as it is, no build")
+    ap.add_argument("--list", action="store_true", help="show the boards in devices.ini and stop")
     ap.add_argument("--monitor", action="store_true", help="open the serial monitor after the upload")
     a = ap.parse_args()
+    if a.list:
+        rows = fleet()
+        if not rows: print("devices.ini has no board yet: flash one first (tools/flash.html gives the command)."); sys.exit(0)
+        print("%-4s %-16s %-22s %s" % ("ID", "Name", "env (--env ...)", "built from"))
+        for env, i, n, e in sorted(rows, key=lambda r: (r[1], r[0])): print("%-4d %-16s %-22s %s" % (i, n, env, e))
+        sys.exit(0)
+    if a.ota_send and a.ota_file:   # an update file made earlier: send it, nothing to build
+        if not os.path.isfile(a.ota_file): ap.error("--ota-file: %s not found" % a.ota_file)
+        sys.exit(0 if ota_send(a.ota_file, a.ota_url, a.ota_force) else 1)
+    if a.ota_send and not a.ota_out: a.ota_out = "firmware_updates"
     if a.ota_out: a.build_only = True
     if a.env:
         env = a.env
+        known = [r[0] for r in fleet()]
+        if env not in known:
+            ap.error("--env %s is not in devices.ini. Boards there: %s" % (env, ", ".join(known) if known else "none yet"))
     else:
         if not a.purpose or a.id is None: ap.error("purpose and --id are needed (or --env)")
         if not (1 <= a.id <= 100): ap.error("--id must be 1-100 (101-124 demo network, 128-255 test holes)")
@@ -78,8 +178,7 @@ def main():
         env, text = block(a.purpose, a.id, name, a.sonar, a.bench, a.gate)
         write_ini(env, text)
     cmd = ["pio", "run", "-e", env] + ([] if a.build_only else ["-t", "upload"]) + (["--upload-port", a.port] if a.port and not a.build_only else [])
-    print("> " + " ".join(cmd))
-    rc = subprocess.call(cmd, cwd=ROOT)
+    rc = run_pio(cmd)
     if rc == 0 and a.ota_out:   # D148: the file the board's update page takes
         src = os.path.join(ROOT, ".pio", "build", env, "firmware.bin")
         if not os.path.isfile(src): print("! build finished but %s is missing" % src); sys.exit(1)
@@ -88,13 +187,17 @@ def main():
         dst = os.path.join(out_dir, "%s_%s.bin" % (env, datetime.datetime.now().strftime("%Y-%m-%d_%H%M")))
         shutil.copyfile(src, dst)
         data = open(dst, "rb").read()
-        tags = sorted(set(m.group(0).decode() for m in re.finditer(rb"ICEFW1:R[A-Z_0-9]+:N[0-9]+:", data)))
+        tags = file_tags(data)
         print("\nUpdate file: %s (%.2f MB)" % (dst, len(data) / 1048576.0))
         print("Board tag in the file: %s" % (", ".join(tags) if tags else "NONE: this firmware predates the update mode, the board will refuse it"))
-        print("On the board: update mode (chalet page Settings > Advanced > Firmware update, serial OTA, or the arming button held 3 s at power-on),")
-        print("then join its hotspot <network>-Hub<N>-UPDATE, open http://192.168.4.1/ and send this file.")
+        if a.ota_send:
+            if not ota_send(dst, a.ota_url, a.ota_force): rc = 1
+        else:
+            print("On the board: update mode (chalet page Settings > Advanced > Firmware update, serial OTA, or the arming button held 8 s at power-on),")
+            print("then join its hotspot <network>-Hub<N>-UPDATE, open http://192.168.4.1/ and send this file")
+            print("(or from this PC, once it is on that hotspot: python tools/flash.py --ota-send --ota-file \"%s\")." % dst)
     if rc == 0 and a.monitor and not a.build_only:
-        subprocess.call(["pio", "device", "monitor", "-b", "115200"] + (["-p", a.port] if a.port else []), cwd=ROOT)
+        run_pio(["pio", "device", "monitor", "-b", "115200"] + (["-p", a.port] if a.port else []))
     sys.exit(rc)
 
 if __name__ == "__main__":

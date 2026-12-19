@@ -144,14 +144,18 @@ Skip it and the chalet runs on its own hotspot. You can also set the Wi-Fi later
 
 ### 4.3 Flash a board
 
-1. Plug the board in USB.
-2. Open `tools/flash.html` in a browser, pick the board and its job. It gives the command.
-3. Run it. Example:
+1. Open `tools/flash.html` in a browser (double-click the file; nothing to install).
+2. Step 1 of the page, the board: **A board I already flashed** (load `devices.ini` once, then pick the board) or
+   **A new board** (board, job, ID, name). Step 2, how the firmware gets to it: USB cable, or without the cable for a
+   hub (4.3.1).
+3. Step 3 gives one command. Run it in a terminal opened in the repo folder. Examples:
 
 ```
 python tools/flash.py chalet --id 100 --name "Chalet" --port COM7 --monitor
 python tools/flash.py hub --id 1 --name "Pointe" --sonar --gate --port COM8
 python tools/flash.py tipup_wroom --id 11 --name "Baie" --sonar --port COM9
+python tools/flash.py --env hub1_sonar --port COM8        (the same board again, later)
+python tools/flash.py --list                              (the boards in devices.ini)
 ```
 
 | Option | Use |
@@ -164,7 +168,10 @@ python tools/flash.py tipup_wroom --id 11 --name "Baie" --sonar --port COM9
 | `--build-only` | Build, no upload |
 | `--port` | COM port. Leave out and PlatformIO guesses |
 | `--monitor` | Open the serial monitor after the upload |
-| `--env <name>` | Re-flash a board already in `devices.ini` |
+| `--env <name>` | Re-flash a board already in `devices.ini` (its ID, name and options come from there) |
+| `--list` | Show the boards in `devices.ini` |
+| `--ota-send` | No cable: build, then send the file to a hub in update mode from this PC (4.3.1) |
+| `--ota-out FOLDER` | No cable: build and save the update file, to send from the phone (4.3.1) |
 
 Each board is saved in `devices.ini`. To re-flash the same board: `python tools/flash.py --env hub1_sonar --port COM8`.
 
@@ -176,11 +183,21 @@ ID suggestion: chalet 100, hubs 1-9, tip-ups 11, 12 (pocket 1), 21, 22 (pocket 2
 
 For a hub that is closed or already on the ice. The first flash with this function has to be over USB.
 
+**From the PC (one command).** The PC's Wi-Fi joins the hub; nothing to copy by hand.
+
 | Step | Where | What |
 |---|---|---|
-| 1 | PC | Open `tools/flash.html`, pick the same board, role, node ID and options as the hub runs, tick **Build an update file**, give a folder. Run the command: the file `hub<N>..._date_time.bin` lands in that folder. Copy it to the phone (or do step 3 from the PC) |
-| 2 | Hub | Put it in update mode: chalet page, Settings, Advanced, **Firmware update**; or type `OTA` on its serial port; or hold its arming button 3 s while switching it on. Its screen shows the hotspot name |
-| 3 | Phone | Join the hotspot `IceFish-Hub<N>-UPDATE` (same password as the others), open `http://192.168.4.1`, pick the file, **Send and restart** |
+| 1 | Hub | Put it in update mode: chalet page, Settings, Advanced, **Firmware update**; or type `OTA` on its serial port; or hold its arming button 8 s while switching it on (the LED blinks 3 times at 3 s: keep holding). Its screen shows the hotspot name |
+| 2 | PC | Join the Wi-Fi `IceFish-Hub<N>-UPDATE` (same password as the others) |
+| 3 | PC | `python tools/flash.py --env hub<N>_sonar --ota-send` (`tools/flash.html`: pick the hub, **No cable, sent from this PC**). It builds, waits for the hub up to 3 minutes, checks the file is for that hub and sends it |
+
+**From the phone.** The PC only builds the file.
+
+| Step | Where | What |
+|---|---|---|
+| 1 | PC | `tools/flash.html`: pick the hub, **No cable, sent from the phone**, give a folder. Run the command: the file `hub<N>..._date_time.bin` lands in that folder. Copy it to the phone |
+| 2 | Hub | Update mode, as above |
+| 3 | Phone | Join `IceFish-Hub<N>-UPDATE`, open `http://192.168.4.1`, pick the file. The page checks it at once: **Right file** in green, or which board the file was built for. **Send and restart** |
 
 In update mode the hub does nothing else: no sonar, no alerts, no radio. It leaves the mode by itself after 10 minutes
 without an upload. The running firmware is kept in the other slot: a file built for another board (other node ID or
@@ -193,20 +210,22 @@ chalet box has a single firmware slot (map storage took the other) and is still 
 
 ![WROOM devkit + shield 002 wiring](images/wiring_wroom_shield002.png)
 
-| # | ESP32 DevKit V1 | Shield 002 | Signal |
-|---|---|---|---|
-| 1 | **3V3** (TPS63020 3.3 V) | **5V** pin | TUSS4470 VDD. **Never 5 V.** |
-| 2 | GND | GND | Common ground (pack, TPS63020, boost module, ESP32, shield) |
-| 3 | D18 | D13 | SCLK |
-| 4 | D19 | D12 | SDO → MISO |
-| 5 | D23 | D11 | MOSI → SDI |
-| 6 | D5 | D10 | NCS |
-| 7 | D26 | D8 | IO1 |
-| 8 | D25 | D9 | IO2 (burst) |
-| 9 | VP (GPIO36) | A0 | VOUT echo. Twist with its own GND wire |
-| 10 | - | **J4 middle pin**, no jumper on J4 | Boost output + (wire A): XL6009 at 31.5 V, or MT3608 at 21.5 V. Boost GND to shield GND |
-| 11 | - | **C6, the pad nearer the TUSS4470** | 30 V build only: wire B from the XL6009 output through DB107 + 1N4148, and the bleed resistor across C6 (4.4.6) |
-| - | not wired | D2, D3, RESET, AREF, 3.3V, VIN | |
+Wire colours: the harness between the ESP32 and the shield (rows 2 to 9). Same colour for the same shield pin on the Heltec and the WROOM.
+
+| # | ESP32 DevKit V1 | Shield 002 | Wire | Signal |
+|---|---|---|---|---|
+| 1 | **3V3** (TPS63020 3.3 V) | **5V** pin | - | TUSS4470 VDD. **Never 5 V.** |
+| 2 | GND | GND | **Black** | Common ground (pack, TPS63020, boost module, ESP32, shield) |
+| 3 | D18 | D13 | **Red** | SCLK |
+| 4 | D19 | D12 | **Orange** | SDO → MISO |
+| 5 | D23 | D11 | **Blue** | MOSI → SDI |
+| 6 | D5 | D10 | **Green** | NCS |
+| 7 | D26 | D8 | **Purple** | IO1 |
+| 8 | D25 | D9 | **Yellow** | IO2 (burst) |
+| 9 | VP (GPIO36) | A0 | **Brown** | VOUT echo. Twist with its own GND wire |
+| 10 | - | **J4 middle pin**, no jumper on J4 | - | Boost output + (wire A): XL6009 at 31.5 V, or MT3608 at 21.5 V. Boost GND to shield GND |
+| 11 | - | **C6, the pad nearer the TUSS4470** | - | 30 V build only: wire B from the XL6009 output through DB107 + 1N4148, and the bleed resistor across C6 (4.4.6) |
+| - | not wired | D2, D3, RESET, AREF, 3.3V, VIN | - | |
 
 Other WROOM connections:
 
@@ -222,20 +241,22 @@ Other WROOM connections:
 
 ![Heltec V3 + shield 002 wiring](images/wiring_heltec_v3_shield002.png)
 
-| # | Heltec V3 | Shield 002 | Signal |
-|---|---|---|---|
-| 1 | **3.3V** pin | **5V** pin | TUSS4470 VDD. **Never 5 V.** |
-| 2 | GND | GND | Common ground |
-| 3 | GPIO47 | D13 | SCLK |
-| 4 | GPIO33 | D12 | SDO → MISO |
-| 5 | GPIO48 | D11 | MOSI → SDI |
-| 6 | GPIO34 | D10 | NCS |
-| 7 | GPIO38 | D8 | IO1 |
-| 8 | GPIO39 | D9 | IO2 (burst) |
-| 9 | GPIO6 | A0 | VOUT echo. Twist with its own GND wire |
-| 10 | - | **J4 middle pin**, no jumper on J4 | Boost output + (wire A): XL6009 at 31.5 V, or MT3608 at 21.5 V. Boost input from the pack |
-| 11 | - | **C6, the pad nearer the TUSS4470** | 30 V build only: wire B from the XL6009 output through DB107 + 1N4148, and the bleed resistor across C6 (4.4.6) |
-| - | not wired | D2, D3, RESET, AREF, 3.3V, VIN | |
+Wire colours: the harness between the ESP32 and the shield (rows 2 to 9). Same colour for the same shield pin on the Heltec and the WROOM.
+
+| # | Heltec V3 | Shield 002 | Wire | Signal |
+|---|---|---|---|---|
+| 1 | **3.3V** pin | **5V** pin | - | TUSS4470 VDD. **Never 5 V.** |
+| 2 | GND | GND | **Black** | Common ground |
+| 3 | GPIO47 | D13 | **Red** | SCLK |
+| 4 | GPIO33 | D12 | **Orange** | SDO → MISO |
+| 5 | GPIO48 | D11 | **Blue** | MOSI → SDI |
+| 6 | GPIO34 | D10 | **Green** | NCS |
+| 7 | GPIO38 | D8 | **Purple** | IO1 |
+| 8 | GPIO39 | D9 | **Yellow** | IO2 (burst) |
+| 9 | GPIO6 | A0 | **Brown** | VOUT echo. Twist with its own GND wire |
+| 10 | - | **J4 middle pin**, no jumper on J4 | - | Boost output + (wire A): XL6009 at 31.5 V, or MT3608 at 21.5 V. Boost input from the pack |
+| 11 | - | **C6, the pad nearer the TUSS4470** | - | 30 V build only: wire B from the XL6009 output through DB107 + 1N4148, and the bleed resistor across C6 (4.4.6) |
+| - | not wired | D2, D3, RESET, AREF, 3.3V, VIN | - | |
 
 Other Heltec connections:
 
@@ -410,7 +431,8 @@ The XL6009 must still make ≥ 29 V on a half-used pack; if not, keep the MT3608
 6. Set the bait depth of each sonar hole: tap the hole → bait.
 7. Check bait: disarm the hole first (short press), re-arm after.
 8. Fresh battery pack in a hub or tip-up: hold its arming button while switching the pack on, until the LED blinks 3
-   times (~3 s), or on the chalet page: Test tab → **Battery packs** → **New pack** on that hole. That sets its pack
+   times (~3 s), then let go (a hub held on to 8 s goes into the firmware update mode instead, 4.3.1; leave it with
+   **Cancel** on its page or wait 10 minutes), or on the chalet page: Test tab → **Battery packs** → **New pack** on that hole. That sets its pack
    hours back to 0. **Read all holes** there shows every hub and tip-up (flagged past 12 h); the hub OLED shows its own
    at the top right (`Pk7.3h`); `PACK` on serial or the bench page too. Released sooner = ordinary start.
 
@@ -432,7 +454,8 @@ fix and an origin.
 | Short press | Arm / disarm | Armed: 2 short. Disarmed: 1 long |
 | Short press while tripped | Clear the trip | 1 short |
 | Hold 3 s | Send a status report now | 3 short |
-| Held while switching the pack on, ~3 s | New pack: pack hours back to 0 (D205) | 3 blinks |
+| Held while switching the pack on, let go at the 3 blinks (~3 s) | New pack: pack hours back to 0 | 3 blinks |
+| Hub only: held on to 8 s while switching it on | Firmware update mode (4.3.1) | Screen: FIRMWARE UPDATE |
 | Spool turns a quarter turn | FISH ON | |
 | Spool still for 30 s | Line back to normal on the tip-up | |
 
@@ -716,7 +739,8 @@ include/            messages shared by both
 lib/IceMesh/        mesh, sonar codec and processing, alarm rules
 lib/SonarTuss/      TUSS4470 driver
 web/suite.html      web page (built into the firmware by tools/gen_web.py)
-tools/              flash.html, flash.py, gen_web.py, lake_prep.py, web_preview.py, sonar_chain.cpp (replay a bench recording on the page),
+tools/              flash.html + flash.py (flash a board, 4.3), gen_web.py, build_check.sh (compile every build, no board),
+                    lake_prep.py, web_preview.py, sonar_chain.cpp (replay a bench recording on the page),
                     wiring_diagrams.py (draws the wiring pictures of 4.4)
 images/             pictures for this README
 ```

@@ -4,6 +4,7 @@
 #include <Update.h>
 #include <esp_ota_ops.h>
 #include <esp_partition.h>
+#include <esp_system.h>   // esp_reset_reason()
 
 #define OTA_STR2(x) #x
 #define OTA_STR(x) OTA_STR2(x)
@@ -77,48 +78,89 @@ static void oled(const char* l1, const char* l2, const char* l3, const char* l4)
   display.sendBuffer();
 }
 
+// The update page (review 2026-12-12: three numbered steps; the picked file is checked in the browser BEFORE it is sent,
+// with the same rules as hUpload() below, so a wrong file is named at once instead of after a 1.3 MB upload).
 static const char OTA_PAGE[] PROGMEM = R"HTML(<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Firmware update</title><style>
-body{margin:0;background:#EEF3F4;color:#13262D;font:16px/1.4 "Arial Narrow",system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:18px 14px}h1{font-size:1.7rem;margin:0 0 4px}
+body{margin:0;background:#EEF3F4;color:#13262D;font:17px/1.45 "Arial Narrow",system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:18px 14px}h1{font-size:1.7rem;margin:0}h2{font-size:1.1rem;margin:0 0 6px}
+.who{font-size:1.15rem;font-weight:700;margin:2px 0 0}.muted{color:#55707A;font-size:.94rem}
 .card{background:#fff;border:1px solid #D2DEE2;border-radius:14px;padding:14px;margin:12px 0}
-.muted{color:#55707A;font-size:.94rem}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:#55707A}dd{margin:0;font-weight:600}
+.card.off{opacity:.45}.n{display:inline-block;width:26px;height:26px;line-height:26px;border-radius:50%;background:#1C6C77;color:#fff;text-align:center;font-weight:700;margin-right:6px}
 input[type=file]{display:block;width:100%;margin:8px 0;font:inherit}
-button{font:inherit;font-weight:600;min-height:48px;padding:10px 18px;border-radius:10px;border:0;background:#1C6C77;color:#fff;cursor:pointer}
-button[disabled]{background:#D2DEE2;color:#55707A}button.plain{background:#fff;color:#13262D;border:1px solid #D2DEE2}
-.bar{height:14px;border-radius:7px;background:#E1EAEC;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:#1C6C77}
-#msg{font-weight:600;min-height:1.4em}.bad{color:#C2412D}.ok{color:#1C6C77}label.t{display:flex;gap:8px;align-items:center;margin:8px 0}
+button{font:inherit;font-weight:700;min-height:50px;padding:10px 18px;border-radius:10px;border:0;background:#1C6C77;color:#fff;cursor:pointer;width:100%}
+button[disabled]{background:#D2DEE2;color:#55707A}button.plain{background:#fff;color:#13262D;border:1px solid #D2DEE2;font-weight:600}
+.bar{height:16px;border-radius:8px;background:#E1EAEC;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;width:0;background:#1C6C77}
+.note{border-radius:10px;padding:9px 11px;margin:8px 0 0;font-weight:600}.note:empty{display:none}
+.ok{background:#E3F2EC;color:#17603F}.bad{background:#FBE9E5;color:#9C2F1E}.wait{background:#E1EAEC;color:#13262D}
+label.t{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0}details{margin:12px 0}summary{cursor:pointer;color:#55707A}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0}dt{color:#55707A}dd{margin:0;font-weight:600;word-break:break-all}
 </style></head><body><main>
-<h1>Firmware update</h1><p class="muted">This board is in update mode: nothing else runs until it restarts.</p>
-<div class="card"><dl><dt>Board</dt><dd id="b">-</dd><dt>Running</dt><dd id="r">-</dd><dt>Spare slot</dt><dd id="s">-</dd></dl></div>
-<div class="card"><p style="margin:0 0 4px"><b>Firmware file for this board</b></p>
-<p class="muted" style="margin:0">Built on the PC with <code>tools/flash.py ... --ota-out</code>: a <code>.bin</code> named after this board.</p>
-<input type="file" id="f" accept=".bin">
-<label class="t muted"><input type="checkbox" id="force"> Send it even if the file is not marked for this board (it can change the board's ID and role)</label>
-<button id="go" disabled>Send and restart</button> <button class="plain" id="leave">Leave update mode</button>
-<div class="bar"><i id="p"></i></div><p id="msg"></p></div>
-<p class="muted">The running firmware is kept in the other slot. If the new one does not stay up 90 s in three starts, the board goes back to it by itself.</p>
+<h1>Firmware update</h1><p class="who" id="who">This board</p>
+<p class="muted" id="left">In update mode: its sonar, alerts and radio are stopped until it restarts.</p>
+<div class="card"><h2><span class="n">1</span>Pick the file for this board</h2>
+<p class="muted" style="margin:0">The <code>.bin</code> made on the PC by <code>tools/flash.html</code> (Without the cable). Its name starts with <b id="fname">this board's name</b>.</p>
+<input type="file" id="f" accept=".bin"><p class="note" id="chk"></p>
+<label class="t muted" id="forceRow" style="display:none"><input type="checkbox" id="force"> <span>Send it anyway. The board then takes the ID and the role of that file.</span></label></div>
+<div class="card off" id="c2"><h2><span class="n">2</span>Send it</h2>
+<button id="go" disabled>Send and restart</button>
+<div class="bar"><i id="p"></i></div><p class="note" id="msg"></p></div>
+<div class="card off" id="c3"><h2><span class="n">3</span>After the restart</h2>
+<p class="muted" style="margin:0">This hotspot disappears: put the phone back on its usual Wi-Fi. The board is back on the chalet page within a minute. If the new firmware does not stay up 90 s in three starts, the board returns to the old one by itself.</p></div>
+<button class="plain" id="leave">Cancel: leave update mode, change nothing</button>
+<details><summary>Details</summary><dl><dt>Board tag</dt><dd id="tag">-</dd><dt>Running</dt><dd id="r">-</dd><dt>Spare slot</dt><dd id="s">-</dd></dl></details>
 </main><script>
-const $=i=>document.getElementById(i);let tag='';
-fetch('/info').then(r=>r.json()).then(j=>{tag=j.tag;$('b').textContent=j.name+' (node '+j.node+', '+j.role+')';$('r').textContent='built '+j.build+', slot '+j.slot;$('s').textContent=j.next+', '+(j.room/1048576).toFixed(1)+' MB';});
-$('f').onchange=()=>{const f=$('f').files[0];$('go').disabled=!f;$('msg').className='';$('msg').textContent=f?f.name+', '+(f.size/1048576).toFixed(2)+' MB':'';};
-$('leave').onclick=()=>fetch('/leave',{method:'POST'}).then(()=>{$('msg').textContent='Restarting into normal running.';});
-$('go').onclick=()=>{const f=$('f').files[0];if(!f)return;$('go').disabled=true;const x=new XMLHttpRequest();
+const $=i=>document.getElementById(i);let tag='',fileOk=false,left=0;
+const ROLE={ROLE_GATEWAY_ONSHORE:'hub',ROLE_GATEWAY_OFFSHORE:'chalet',ROLE_RELAY_LORA:'relay',ROLE_SENSOR_LORA:'LoRa tip-up'};
+function who(t){const m=/^ICEFW1:R([A-Z_0-9]+):N([0-9]+):$/.exec(t);return m?(ROLE[m[1]]||m[1])+', ID '+m[2]:t;}
+function note(id,cls,txt){$(id).className='note '+cls;$(id).textContent=txt;}
+function tags(u){const P=[73,67,69,70,87,49,58,82],o=[];for(let i=0;i+12<u.length;i++){if(u[i]!==73)continue;let k=1;while(k<8&&u[i+k]===P[k])k++;if(k<8)continue;
+  let s='';for(let j=i;j<i+60&&j<u.length&&u[j]>31&&u[j]<127;j++)s+=String.fromCharCode(u[j]);const m=/^ICEFW1:R[A-Z_0-9]+:N[0-9]+:/.exec(s);if(m&&o.indexOf(m[0])<0)o.push(m[0]);}return o;}
+function ready(){const ok=fileOk||($('force').checked&&$('f').files[0]);$('go').disabled=!ok;$('c2').className='card'+(ok?'':' off');}
+fetch('/info').then(r=>r.json()).then(j=>{tag=j.tag;left=j.left_s||0;$('who').textContent=j.name+' ('+who(j.tag)+')';$('fname').textContent=j.file;
+  $('tag').textContent=j.tag;$('r').textContent='built '+j.build+', slot '+j.slot;$('s').textContent=j.next+', '+(j.room/1048576).toFixed(1)+' MB';tick();}).catch(()=>{});
+function tick(){if(left>0)$('left').textContent='In update mode: its sonar, alerts and radio are stopped. It returns to normal by itself in '+Math.ceil(left/60)+' min if nothing is sent.';}
+setInterval(()=>{if(left>0){left--;if(left%20==0)tick();}},1000);
+$('f').onchange=()=>{const f=$('f').files[0];fileOk=false;$('forceRow').style.display='none';$('force').checked=false;note('msg','','');$('p').style.width='0';
+  if(!f){note('chk','','');ready();return;}
+  note('chk','wait','Checking '+f.name+' ...');const rd=new FileReader();
+  rd.onerror=()=>{note('chk','bad','This file could not be read on the phone.');ready();};
+  rd.onload=()=>{const u=new Uint8Array(rd.result),mb=(f.size/1048576).toFixed(2)+' MB';
+    if(!u.length||u[0]!==0xE9)note('chk','bad','Not a firmware file. Pick the .bin made by tools/flash.py --ota-out.');
+    else{const t=tags(u);
+      if(t.indexOf(tag)>=0){fileOk=true;note('chk','ok','Right file: built for '+who(tag)+' ('+mb+').');}
+      else{$('forceRow').style.display='';note('chk','bad',t.length?'Wrong board: this file is built for '+t.map(who).join(' / ')+'. This board is '+who(tag)+'.':'This file has no board tag (built before the update mode existed).');}}
+    ready();};
+  rd.readAsArrayBuffer(f);};
+$('force').onchange=ready;
+$('leave').onclick=()=>fetch('/leave',{method:'POST'}).then(()=>{note('msg','wait','Leaving update mode: the board restarts as it was. Nothing was changed.');$('c2').className='card';$('go').disabled=true;});
+$('go').onclick=()=>{const f=$('f').files[0];if(!f)return;$('go').disabled=true;$('leave').disabled=true;const x=new XMLHttpRequest();
  x.open('POST','/update?force='+($('force').checked?1:0)+'&size='+f.size);
- x.upload.onprogress=e=>{if(e.lengthComputable){$('p').style.width=(100*e.loaded/e.total)+'%';$('msg').textContent='Sending '+Math.round(100*e.loaded/e.total)+' %';}};
- x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status==200&&j.ok){$('msg').className='ok';$('msg').textContent='Written ('+j.bytes+' bytes). The board restarts now; this hotspot disappears.';}
-  else{$('msg').className='bad';$('msg').textContent='Refused: '+(j.error||('HTTP '+x.status));$('go').disabled=false;$('p').style.width='0';}};
- x.onerror=()=>{$('msg').className='bad';$('msg').textContent='Connection lost. Reload this page: if it still opens, nothing was changed.';$('go').disabled=false;};
+ x.upload.onprogress=e=>{if(e.lengthComputable){const pc=Math.round(100*e.loaded/e.total);$('p').style.width=pc+'%';note('msg','wait',pc<100?'Sending '+pc+' %. Keep this page open.':'Sent. The board is checking the file ...');}};
+ x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}
+  if(x.status==200&&j.ok){$('p').style.width='100%';note('msg','ok','Done: '+j.bytes+' bytes written. The board restarts on the new firmware now.');$('c3').className='card';left=0;$('left').textContent='Updated. Restarting.';}
+  else{note('msg','bad','Refused: '+(j.error||('HTTP '+x.status))+'. Nothing was changed.');$('leave').disabled=false;$('p').style.width='0';ready();}};
+ x.onerror=()=>{note('msg','bad','Connection lost. Check the phone is still on this hotspot and reload the page: if it opens, nothing was changed and you can send again.');$('leave').disabled=false;ready();};
  const d=new FormData();d.append('fw',f,f.name);x.send(d);};
 </script></body></html>)HTML";
 
+// the start of the update file's name for this board, as tools/flash.py names it (<env>_<date>_<time>.bin, env = hub1...)
+static const char* otaFileBase() {
+  switch (currentRole) {
+    case ROLE_GATEWAY_OFFSHORE: return "chalet";
+    case ROLE_RELAY_LORA: return "relay";
+    case ROLE_SENSOR_LORA: return "lora";
+    default: return "hub";
+  }
+}
 static void hInfo() {
   g_lastAct = millis();
   const esp_partition_t* run = esp_ota_get_running_partition(); const esp_partition_t* nx = esp_ota_get_next_update_partition(nullptr);
-  char b[320];
-  snprintf(b, sizeof(b), "{\"node\":%d,\"name\":\"%s\",\"role\":\"%s\",\"build\":\"%s %s\",\"slot\":\"%s\",\"next\":\"%s\",\"room\":%lu,\"tag\":\"%s\"}",
+  char b[400];
+  snprintf(b, sizeof(b), "{\"node\":%d,\"name\":\"%s\",\"role\":\"%s\",\"build\":\"%s %s\",\"slot\":\"%s\",\"next\":\"%s\",\"room\":%lu,\"tag\":\"%s\",\"file\":\"%s%d\",\"left_s\":%lu}",
            NODE_ID, NODE_NAME, getRoleName(currentRole), __DATE__, __TIME__, run ? run->label : "?", nx ? nx->label : "none",
-           static_cast<unsigned long>(nx ? nx->size : 0), OTA_TAG);
+           static_cast<unsigned long>(nx ? nx->size : 0), OTA_TAG, otaFileBase(), NODE_ID,
+           static_cast<unsigned long>(OTA_IDLE_MS / 1000UL));   // left_s: this request counts as activity, so the full time again
   g_srv->send(200, "application/json", b);
 }
 static void fail(const char* why) { if (!g_failed) { g_failed = true; strncpy(g_err, why, sizeof(g_err) - 1); g_err[sizeof(g_err) - 1] = 0; Update.abort(); Serial.printf("OTA: refused: %s\n", g_err); } }
@@ -207,18 +249,38 @@ static void otaRun() {
   }
 }
 
+// Review 2026-12-12 (D219): ONE timed hold of the arming button at start, two meanings. D148 (update mode) and D205 (new
+// battery pack) both claimed "held 3 s at power-on"; this check runs first, so on a hub the hold always ended in the
+// update mode (hub out of service for up to 10 min) and the pack hours were never reset. Now: released between 3 s
+// (the LED blinks 3 times: let go) and 8 s = new pack; still down at 8 s = update mode.
+static const uint32_t PACK_HOLD_MS = 3000UL, OTA_HOLD_MS = 8000UL;
+static bool g_packGesture = false;
+bool otaBootPackGesture() { const bool g = g_packGesture; g_packGesture = false; return g; }
+
 void otaBootCheck() {
   trialBoot();
   bool ask = g_otaAsk == OTA_MAGIC;
   g_otaAsk = 0;
 #if BTN_PIN >= 0
-  if (!ask) {   // the arming button held from power-on for 3 s
+  if (!ask) {
     pinMode(BTN_PIN, INPUT_PULLUP); delay(20);
     if (digitalRead(BTN_PIN) == LOW) {
-      Serial.println(F("OTA: button down at start: keep it down 3 s for the update mode"));
-      const uint32_t t0 = millis(); bool held = true;
-      while (millis() - t0 < 3000) { if (digitalRead(BTN_PIN) != LOW) { held = false; break; } delay(20); }
-      ask = held;
+      Serial.println(F("Button down at start: let go after the 3 blinks (3 s) = new battery pack; keep it down 8 s = firmware update mode"));
+      pinMode(LED_PIN, OUTPUT); digitalWrite(LED_PIN, LOW);
+      const uint32_t t0 = millis(); uint8_t blinks = 0;
+      while (digitalRead(BTN_PIN) == LOW && millis() - t0 < OTA_HOLD_MS) {
+        const uint32_t held = millis() - t0;
+        if (held >= PACK_HOLD_MS && blinks < 6) {   // 3 blinks, 150 ms on / 150 ms off, without leaving the hold timer
+          const uint8_t phase = static_cast<uint8_t>((held - PACK_HOLD_MS) / 150UL);
+          if (phase < 6) digitalWrite(LED_PIN, (phase & 1) ? LOW : HIGH); else { digitalWrite(LED_PIN, LOW); blinks = 6; }
+        }
+        delay(10);
+      }
+      digitalWrite(LED_PIN, LOW);
+      const uint32_t held = millis() - t0;
+      if (held >= OTA_HOLD_MS) ask = true;
+      else if (held >= PACK_HOLD_MS) g_packGesture = esp_reset_reason() == ESP_RST_POWERON;   // as D205: a real power-on only
+      else Serial.println(F("Button released before 3 s: ordinary start"));
     }
   }
 #endif

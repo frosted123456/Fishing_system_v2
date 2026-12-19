@@ -1,0 +1,244 @@
+{
+ "U401": {
+  "fp": "SonarPod:RPi_Pico_SMD_TH",
+  "pos": [
+   64.87,
+   21.39
+  ],
+  "rot": 0,
+  "pins": {
+   "1": "EN_B",
+   "2": "VDRV_EXT",
+   "3": "GND",
+   "4": "SCLK_P",
+   "5": "SDI_P",
+   "6": "TS_IO1_P",
+   "7": "TS_IO2_P",
+   "8": "GND",
+   "9": "OUT3R_A",
+   "10": "OUT3R_B",
+   "11": "OUT3R_C",
+   "12": "ADC_CS",
+   "13": "GND",
+   "14": "A/SDO",
+   "15": "B/SDO",
+   "16": "C/SDO",
+   "17": "A/NCS",
+   "18": "GND",
+   "19": "B/NCS",
+   "20": "C/NCS",
+   "21": "GPS_RX",
+   "22": "GPS_TX",
+   "23": "GND",
+   "24": "IMU_SDA",
+   "25": "IMU_SCL",
+   "26": "GPS_PPS",
+   "27": "",
+   "28": "GND",
+   "29": "",
+   "30": "",
+   "31": "A/VOUT",
+   "32": "B/VOUT",
+   "33": "GND",
+   "34": "C/VOUT",
+   "35": "",
+   "36": "P3V3",
+   "37": "",
+   "38": "GND",
+   "39": "",
+   "40": "VBUS"
+  },
+  "value": "Pico / Pico W",
+  "lcsc": "",
+  "desc": "Raspberry Pi Pico or Pico W soldered on two 1x20 pin headers (USB end at the left, pin 1 bottom-left). Not flat: in this position the USB plug would hit the board",
+  "handsolder": true,
+  "side": "F"
+ },
+ "R401": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "pos": [
+   18.4,
+   24.2
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "A/OUT3",
+   "2": "OUT3R_A"
+  },
+  "value": "100R",
+  "lcsc": "C22775",
+  "desc": "zero-cross line of piece A, series resistor",
+  "handsolder": false,
+  "side": "F"
+ },
+ "R402": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "pos": [
+   78.4,
+   26.0
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "B/OUT3",
+   "2": "OUT3R_B"
+  },
+  "value": "100R",
+  "lcsc": "C22775",
+  "desc": "zero-cross line of piece B, series resistor",
+  "handsolder": false,
+  "side": "F"
+ },
+ "R403": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "pos": [
+   138.4,
+   24.2
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "C/OUT3",
+   "2": "OUT3R_C"
+  },
+  "value": "100R",
+  "lcsc": "C22775",
+  "desc": "zero-cross line of piece C, series resistor",
+  "handsolder": false,
+  "side": "F"
+ },
+ "R404": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "pos": [
+   72.49,
+   17.99
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "SCLK_P",
+   "2": "SCLK"
+  },
+  "value": "47R",
+  "lcsc": "C23182",
+  "desc": "series resistor at Pico GP2, line SCLK to the three pieces",
+  "handsolder": false,
+  "side": "F"
+ },
+ "R405": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "pos": [
+   75.03,
+   17.99
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "SDI_P",
+   "2": "SDI"
+  },
+  "value": "47R",
+  "lcsc": "C23182",
+  "desc": "series resistor at Pico GP3, line SDI to the three pieces",
+  "handsolder": false,
+  "side": "F"
+ },
+ "R406": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "pos": [
+   77.57,
+   17.99
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "TS_IO1_P",
+   "2": "TS_IO1"
+  },
+  "value": "47R",
+  "lcsc": "C23182",
+  "desc": "series resistor at Pico GP4, line TS_IO1 to the three pieces",
+  "handsolder": false,
+  "side": "F"
+ },
+ "R407": {
+  "fp": "Resistor_SMD:R_0603_1608Metric",
+  "pos": [
+   80.11,
+   17.99
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "TS_IO2_P",
+   "2": "TS_IO2"
+  },
+  "value": "47R",
+  "lcsc": "C23182",
+  "desc": "series resistor at Pico GP5, line TS_IO2 to the three pieces",
+  "handsolder": false,
+  "side": "F"
+ },
+ "J403": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+  "pos": [
+   148.0,
+   5.0
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "P3V3",
+   "2": "GND",
+   "3": "IMU_SDA",
+   "4": "IMU_SCL"
+  },
+  "value": "MOTION",
+  "lcsc": "",
+  "desc": "motion sensor (I2C1: SDA GP18, SCL GP19)",
+  "handsolder": true,
+  "side": "F"
+ },
+ "J404": {
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+  "pos": [
+   148.0,
+   13.0
+  ],
+  "rot": 90,
+  "pins": {
+   "1": "VBUS",
+   "2": "P3V3",
+   "3": "GND",
+   "4": "GPS_RX",
+   "5": "GPS_TX",
+   "6": "GPS_PPS"
+  },
+  "value": "GPS",
+  "lcsc": "",
+  "desc": "GPS: 5 V, 3.3 V, GND, to GPS RX (Pico GP16, UART0 TX), from GPS TX (Pico GP17, UART0 RX), PPS (GP20)",
+  "handsolder": true,
+  "side": "F"
+ },
+ "H401": {
+  "fp": "MountingHole:MountingHole_3.2mm_M3",
+  "pos": [
+   40.0,
+   24.5
+  ],
+  "rot": 0,
+  "pins": {},
+  "value": "M3",
+  "lcsc": "",
+  "desc": "",
+  "handsolder": true,
+  "side": "F"
+ },
+ "H402": {
+  "fp": "MountingHole:MountingHole_3.2mm_M3",
+  "pos": [
+   118.0,
+   24.5
+  ],
+  "rot": 0,
+  "pins": {},
+  "value": "M3",
+  "lcsc": "",
+  "desc": "",
+  "handsolder": true,
+  "side": "F"
+ }
+}

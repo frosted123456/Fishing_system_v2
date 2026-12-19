@@ -1,0 +1,1294 @@
+** Drc report for work/panel.kicad_pcb **
+** Created on 2026-11-28 17:04:29 **
+
+** Found 390 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(10.6000 mm, 77.8000 mm): PCB Text 'LED' on F.Silkscreen
+    @(14.2600 mm, 77.2600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(10.6000 mm, 77.8000 mm): PCB Text 'LED' on F.Silkscreen
+    @(9.7400 mm, 77.2600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.0000 mm, 27.9000 mm): PCB Text 'cut the tabs for pod use - power: ...' on F.Silkscreen
+    @(29.0000 mm, 28.8000 mm): PCB Text 'PIECE A' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3000 mm, 48.0000 mm): PCB Text 'SH' on F.Silkscreen
+    @(51.3500 mm, 43.7500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3000 mm, 48.0000 mm): PCB Text 'SH' on F.Silkscreen
+    @(51.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(52.1000 mm, 52.2500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(51.3500 mm, 43.7500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(51.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3000 mm, 43.0000 mm): PCB Text 'NG' on F.Silkscreen
+    @(51.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3500 mm, 43.7500 mm): Line on F.Silkscreen
+    @(51.3000 mm, 50.5000 mm): PCB Text 'XB' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3400 mm, 40.4400 mm): Line on F.Silkscreen
+    @(51.3000 mm, 53.0000 mm): PCB Text 'XA' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(51.3400 mm, 40.4400 mm): Line on F.Silkscreen
+    @(51.3000 mm, 50.5000 mm): PCB Text 'XB' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(47.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+    @(46.6300 mm, 70.3586 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(48.5350 mm, 78.6887 mm): Line on F.Silkscreen
+    @(48.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(48.5350 mm, 78.6887 mm): Line on F.Silkscreen
+    @(48.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(33.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+    @(32.4000 mm, 78.2500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(33.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+    @(32.1400 mm, 75.5000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(33.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+    @(32.1400 mm, 77.5000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(32.1400 mm, 77.5000 mm): Line on F.Silkscreen
+    @(37.3000 mm, 77.9000 mm): PCB Text 'BAT-' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(-1.3000 mm, -1.5100 mm): Polygon on F.Silkscreen
+    @(41.7400 mm, 74.9400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(70.6000 mm, 77.8000 mm): PCB Text 'LED' on F.Silkscreen
+    @(74.2600 mm, 77.2600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(69.7400 mm, 77.2600 mm): Line on F.Silkscreen
+    @(70.6000 mm, 77.8000 mm): PCB Text 'LED' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(168.5350 mm, 78.6887 mm): Line on F.Silkscreen
+    @(168.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(168.5350 mm, 78.6887 mm): Line on F.Silkscreen
+    @(168.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(-1.3000 mm, -1.5100 mm): Polygon on F.Silkscreen
+    @(161.7400 mm, 74.9400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(167.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+    @(166.6300 mm, 70.3586 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(152.1400 mm, 75.5000 mm): Line on F.Silkscreen
+    @(153.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(152.1400 mm, 77.5000 mm): Line on F.Silkscreen
+    @(153.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(152.1400 mm, 77.5000 mm): Line on F.Silkscreen
+    @(157.3000 mm, 77.9000 mm): PCB Text 'BAT-' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(153.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+    @(152.4000 mm, 78.2500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(107.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+    @(106.6300 mm, 70.3586 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(-1.3000 mm, -1.5100 mm): Polygon on F.Silkscreen
+    @(101.7400 mm, 74.9400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.5350 mm, 78.6887 mm): Line on F.Silkscreen
+    @(108.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.5350 mm, 78.6887 mm): Line on F.Silkscreen
+    @(108.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(130.6000 mm, 77.8000 mm): PCB Text 'LED' on F.Silkscreen
+    @(134.2600 mm, 77.2600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(130.6000 mm, 77.8000 mm): PCB Text 'LED' on F.Silkscreen
+    @(129.7400 mm, 77.2600 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3000 mm, 50.5000 mm): PCB Text 'XB' on F.Silkscreen
+    @(111.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3000 mm, 50.5000 mm): PCB Text 'XB' on F.Silkscreen
+    @(111.3500 mm, 43.7500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3000 mm, 53.0000 mm): PCB Text 'XA' on F.Silkscreen
+    @(111.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(97.3000 mm, 77.9000 mm): PCB Text 'BAT-' on F.Silkscreen
+    @(92.1400 mm, 77.5000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(93.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+    @(92.1400 mm, 77.5000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(93.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+    @(92.4000 mm, 78.2500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(93.2000 mm, 77.9000 mm): PCB Text 'BAT+' on F.Silkscreen
+    @(92.1400 mm, 75.5000 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 50.5000 mm): PCB Text 'XB' on F.Silkscreen
+    @(171.3500 mm, 43.7500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 50.5000 mm): PCB Text 'XB' on F.Silkscreen
+    @(171.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 48.0000 mm): PCB Text 'SH' on F.Silkscreen
+    @(171.3500 mm, 43.7500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 48.0000 mm): PCB Text 'SH' on F.Silkscreen
+    @(171.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 43.0000 mm): PCB Text 'NG' on F.Silkscreen
+    @(171.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(171.3500 mm, 43.7500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(171.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(172.1000 mm, 52.2500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(171.3000 mm, 53.0000 mm): PCB Text 'XA' on F.Silkscreen
+    @(171.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3000 mm, 48.0000 mm): PCB Text 'SH' on F.Silkscreen
+    @(111.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3000 mm, 48.0000 mm): PCB Text 'SH' on F.Silkscreen
+    @(111.3500 mm, 43.7500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(111.3400 mm, 40.4400 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(111.3500 mm, 43.7500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3000 mm, 45.5000 mm): PCB Text 'NTC' on F.Silkscreen
+    @(112.1000 mm, 52.2500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3400 mm, 40.4400 mm): Line on F.Silkscreen
+    @(111.3000 mm, 43.0000 mm): PCB Text 'NG' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(114.5000 mm, 23.0000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(63.5000 mm, 2.0000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(98.0600 mm, 60.2700 mm): PCB Text 'SJ42' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(38.0600 mm, 60.2700 mm): PCB Text 'SJ42' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.0600 mm, 60.2700 mm): PCB Text 'SJ42' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(47.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(19.7150 mm, 60.3000 mm): PCB Text 'SJ59' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(79.6000 mm, 63.0000 mm): PCB Text 'SONAR POD v1.1' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(139.6000 mm, 63.0000 mm): PCB Text 'SONAR POD v1.1' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(139.7150 mm, 60.3000 mm): PCB Text 'SJ59' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(107.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(147.2000 mm, 77.4000 mm): PCB Text 'HALL' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(19.6000 mm, 63.0000 mm): PCB Text 'SONAR POD v1.1' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(79.7150 mm, 60.3000 mm): PCB Text 'SJ59' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(27.2000 mm, 77.4000 mm): PCB Text 'HALL' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(167.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(87.2000 mm, 77.4000 mm): PCB Text 'HALL' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-2.1100 mm, -2.1100 mm): Polygon on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(164.7400 mm, 81.4000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(164.7400 mm, 81.4000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-2.1100 mm, -2.1100 mm): Polygon on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(-2.1100 mm, -2.1100 mm): Polygon on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(44.7400 mm, 81.4000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(44.7400 mm, 81.4000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(168.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(104.7400 mm, 81.4000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(104.7400 mm, 81.4000 mm): Line on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(48.4400 mm, 79.0000 mm): Line on F.Silkscreen
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(0.4000 mm, 32.4000 mm): Zone [GND] on F.Cu
+    @(36.2625 mm, 38.2000 mm): Pad 2 [GND] of U109 on F.Cu
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(60.4000 mm, 32.4000 mm): Zone [GND] on F.Cu
+    @(96.2625 mm, 38.2000 mm): Pad 2 [GND] of U209 on F.Cu
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(0.4000 mm, 0.4000 mm): Zone [GND] on F.Cu
+    @(108.0500 mm, 21.3900 mm): PTH pad 18 [GND] of U401
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(0.4000 mm, 0.4000 mm): Zone [GND] on F.Cu
+    @(108.0500 mm, 3.6100 mm): PTH pad 23 [GND] of U401
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(60.4000 mm, 32.4000 mm): Zone [GND] on In2.Cu
+    @(85.8800 mm, 34.3500 mm): PTH pad S1 [GND] of J205
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(0.4000 mm, 32.4000 mm): Zone [GND] on In2.Cu
+    @(25.8800 mm, 34.3500 mm): PTH pad S1 [GND] of J105
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(120.4000 mm, 32.4000 mm): Zone [GND] on In2.Cu
+    @(145.8800 mm, 34.3500 mm): PTH pad S1 [GND] of J305
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(120.4000 mm, 32.4000 mm): Zone [GND] on B.Cu
+    @(145.8800 mm, 34.3500 mm): PTH pad S1 [GND] of J305
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(60.4000 mm, 32.4000 mm): Zone [GND] on B.Cu
+    @(85.8800 mm, 34.3500 mm): PTH pad S1 [GND] of J205
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(0.4000 mm, 32.4000 mm): Zone [GND] on B.Cu
+    @(25.8800 mm, 34.3500 mm): PTH pad S1 [GND] of J105
+[starved_thermal]: Thermal relief connection to zone incomplete (zone min spoke count 2; actual 1)
+    Local override; Severity: error
+    @(120.4000 mm, 32.4000 mm): Zone [GND] on F.Cu
+    @(156.2625 mm, 38.2000 mm): Pad 2 [GND] of U309 on F.Cu
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(148.5000 mm, 62.6025 mm): PCB Text 'R33' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(24.6025 mm, 61.0000 mm): PCB Text 'R36' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(88.5000 mm, 62.6025 mm): PCB Text 'R33' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(35.4000 mm, 58.2250 mm): PCB Text 'D7' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(70.8000 mm, 66.7350 mm): PCB Text 'U2' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(47.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(116.3775 mm, 38.6000 mm): PCB Text 'TP4' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(160.6000 mm, 39.9000 mm): PCB Text 'R14' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(17.9750 mm, 57.0000 mm): PCB Text 'TP7' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(165.6975 mm, 53.0000 mm): PCB Text 'R51' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(144.6025 mm, 61.0000 mm): PCB Text 'R36' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(56.3775 mm, 38.6000 mm): PCB Text 'TP4' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(168.8000 mm, 42.3725 mm): PCB Text 'FB1' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(98.6475 mm, 73.4000 mm): PCB Text 'C10' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(77.9750 mm, 57.0000 mm): PCB Text 'TP7' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(107.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(155.4000 mm, 58.2250 mm): PCB Text 'D7' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(105.6975 mm, 53.0000 mm): PCB Text 'R51' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(114.5525 mm, 37.1000 mm): PCB Text 'D10' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(135.4500 mm, 58.7000 mm): PCB Text 'C24' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(95.7500 mm, 62.8000 mm): PCB Text 'R32' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(10.8000 mm, 66.7350 mm): PCB Text 'U2' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(95.4000 mm, 58.2250 mm): PCB Text 'D7' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(98.5975 mm, 63.8000 mm): PCB Text 'R44' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(174.5525 mm, 37.1000 mm): PCB Text 'D10' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(155.7500 mm, 62.8000 mm): PCB Text 'R32' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(75.4500 mm, 58.7000 mm): PCB Text 'C24' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(100.6000 mm, 39.9000 mm): PCB Text 'R14' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(31.7500 mm, 62.8000 mm): PCB Text 'C42' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(28.5000 mm, 62.6025 mm): PCB Text 'R33' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(158.5975 mm, 63.8000 mm): PCB Text 'R44' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(38.6475 mm, 73.4000 mm): PCB Text 'C10' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(35.7500 mm, 62.8000 mm): PCB Text 'R32' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(151.7500 mm, 62.8000 mm): PCB Text 'C42' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(137.9750 mm, 57.0000 mm): PCB Text 'TP7' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(40.6000 mm, 39.9000 mm): PCB Text 'R14' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(15.4500 mm, 58.7000 mm): PCB Text 'C24' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(130.8000 mm, 66.7350 mm): PCB Text 'U2' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(91.7500 mm, 62.8000 mm): PCB Text 'C42' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(45.6975 mm, 53.0000 mm): PCB Text 'R51' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(167.4500 mm, 70.5400 mm): PCB Text 'SJ54' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(84.6025 mm, 61.0000 mm): PCB Text 'R36' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(108.8000 mm, 42.3725 mm): PCB Text 'FB1' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(48.8000 mm, 42.3725 mm): PCB Text 'FB1' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(54.5525 mm, 37.1000 mm): PCB Text 'D10' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(158.6475 mm, 73.4000 mm): PCB Text 'C10' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(38.5975 mm, 63.8000 mm): PCB Text 'R44' on F.Silkscreen
+[text_height]: Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.6500 mm)
+    Rule: board setup constraints silk text height; Severity: warning
+    @(176.3775 mm, 38.6000 mm): PCB Text 'TP4' on F.Silkscreen
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(70.0000 mm, 60.0000 mm): Footprint C222
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(5.5000 mm, 57.0000 mm): Footprint TP102
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(47.8000 mm, 78.9500 mm): Footprint C150
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(161.0000 mm, 70.7500 mm): Footprint R306
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(25.1000 mm, 51.2000 mm): Footprint C120
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(132.2500 mm, 65.2500 mm): Footprint C302
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.5000 mm, 56.4500 mm): Footprint R208B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(53.8000 mm, 53.0000 mm): Footprint J102
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(94.0000 mm, 81.0000 mm): Footprint J201
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(52.7500 mm, 74.7500 mm): Footprint C109
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(95.7500 mm, 61.5000 mm): Footprint R232
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(160.3000 mm, 44.0000 mm): Footprint C311
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(169.0000 mm, 49.6000 mm): Footprint SJ348
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(44.5000 mm, 34.0000 mm): Footprint R158
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(171.5000 mm, 37.7000 mm): Footprint D310
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(33.4000 mm, 48.6000 mm): Footprint C113
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.0000 mm, 69.0000 mm): Footprint TP305
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(69.7500 mm, 65.0000 mm): Footprint R203
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(54.5000 mm, 38.6000 mm): Footprint TP104
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(22.2500 mm, 59.5000 mm): Footprint R135
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(72.2500 mm, 65.2500 mm): Footprint C202
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(81.5000 mm, 81.0000 mm): Footprint J203
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(45.9000 mm, 47.4000 mm): Footprint C112
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(37.5000 mm, 42.5000 mm): Footprint R134
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(105.9000 mm, 47.4000 mm): Footprint C212
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(169.4000 mm, 45.0000 mm): Footprint FB301
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(95.5000 mm, 53.6500 mm): Footprint SJ253
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(44.0000 mm, 37.0000 mm): Footprint R123
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(115.4000 mm, 34.6000 mm): Footprint H203
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(83.2000 mm, 34.4000 mm): Footprint C230
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(159.6000 mm, 52.1500 mm): Footprint R340
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(100.2000 mm, 61.2050 mm): Footprint R242
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(111.0000 mm, 33.2500 mm): Footprint R255
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(72.0000 mm, 69.6000 mm): Footprint U202
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.7000 mm, 54.2000 mm): Footprint R251
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(162.2000 mm, 67.5000 mm): Footprint SJ346
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(47.7000 mm, 54.2000 mm): Footprint R151
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(81.3000 mm, 56.4000 mm): Footprint J206
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(95.7500 mm, 59.8500 mm): Footprint C240
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(35.7500 mm, 61.5000 mm): Footprint R132
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(40.4000 mm, 33.8000 mm): Footprint D104
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(51.0000 mm, 33.2500 mm): Footprint R155
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(145.2000 mm, 59.6000 mm): Footprint C321
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(50.2500 mm, 74.7500 mm): Footprint C108
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(160.4000 mm, 33.8000 mm): Footprint D304
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(12.0000 mm, 60.0000 mm): Footprint R116
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(162.8000 mm, 63.8000 mm): Footprint R345
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(25.2000 mm, 59.6000 mm): Footprint C121
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.6000 mm, 82.6000 mm): Footprint H202
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(0.0000 mm, 0.0000 mm): Footprint MB6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(126.0000 mm, 60.0000 mm): Footprint R312
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(107.8000 mm, 78.9500 mm): Footprint C250
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(0.0000 mm, 0.0000 mm): Footprint MB5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.0000 mm, 73.0000 mm): Footprint U203
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.5000 mm, 38.6000 mm): Footprint TP304
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(167.8000 mm, 78.9500 mm): Footprint C350
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(40.6000 mm, 41.2000 mm): Footprint R114
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(71.2000 mm, 45.0000 mm): Footprint U205
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(55.4000 mm, 34.6000 mm): Footprint H103
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(110.2500 mm, 74.7500 mm): Footprint C208
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(148.0000 mm, 76.2500 mm): Footprint C301
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(44.0000 mm, 73.0000 mm): Footprint U103
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.0000 mm, 77.2000 mm): Footprint L201
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(154.0000 mm, 81.0000 mm): Footprint J301
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(39.6000 mm, 52.1500 mm): Footprint R140
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(0.0000 mm, 0.0000 mm): Footprint MB2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(156.1000 mm, 51.4000 mm): Footprint C315
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(165.9000 mm, 47.4000 mm): Footprint C312
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(114.5000 mm, 38.6000 mm): Footprint TP204
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(154.2000 mm, 55.9000 mm): Footprint D307
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(138.4000 mm, 24.2000 mm): Footprint R403
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(109.0000 mm, 49.6000 mm): Footprint SJ248
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(17.0000 mm, 55.0000 mm): Footprint C136
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(3.2500 mm, 57.0000 mm): Footprint TP101
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.8000 mm, 61.2050 mm): Footprint R143
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(93.6000 mm, 51.4000 mm): Footprint C216
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(47.8000 mm, 75.3000 mm): Footprint D101
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(155.7500 mm, 61.5000 mm): Footprint R332
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(68.2500 mm, 66.5000 mm): Footprint R202
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(77.5000 mm, 69.5000 mm): Footprint C204
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(93.4000 mm, 48.6000 mm): Footprint C213
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(161.6000 mm, 54.4500 mm): Footprint R352
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(88.1000 mm, 51.2000 mm): Footprint R210
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(64.5000 mm, 70.0000 mm): Footprint C207
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(164.0000 mm, 38.6000 mm): Footprint R324
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(162.0900 mm, 45.3000 mm): Footprint C317
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(165.3000 mm, 61.6000 mm): Footprint C343
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(4.5000 mm, 70.0000 mm): Footprint C107
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(164.0000 mm, 73.0000 mm): Footprint U303
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.7500 mm, 61.5000 mm): Footprint C242
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(102.0900 mm, 45.3000 mm): Footprint C217
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(142.0000 mm, 61.0000 mm): Footprint R336
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(40.5000 mm, 74.0000 mm): Footprint C110
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(88.5000 mm, 60.2500 mm): Footprint R233
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.0000 mm, 69.0000 mm): Footprint TP105
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(14.0000 mm, 65.2500 mm): Footprint R117
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(115.4000 mm, 82.4000 mm): Footprint H201
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(145.1000 mm, 51.2000 mm): Footprint C320
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(97.5000 mm, 42.5000 mm): Footprint R234
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(31.7500 mm, 61.5000 mm): Footprint C142
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(148.1000 mm, 53.4000 mm): Footprint R315
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(153.4000 mm, 48.6000 mm): Footprint C313
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(132.0000 mm, 60.0000 mm): Footprint R316
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(46.6000 mm, 43.0000 mm): Footprint C148
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(103.6000 mm, 42.6000 mm): Footprint R207
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(65.5000 mm, 57.0000 mm): Footprint TP202
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(162.0000 mm, 48.7000 mm): Footprint R341
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(36.9000 mm, 53.8000 mm): Footprint R108
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(159.8000 mm, 67.5000 mm): Footprint R346
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(16.2500 mm, 57.0000 mm): Footprint TP107
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(118.0000 mm, 24.5000 mm): Footprint H402
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(128.0000 mm, 57.2500 mm): Footprint R321
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(164.5000 mm, 34.0000 mm): Footprint R358
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(81.0000 mm, 69.0000 mm): Footprint TP205
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(142.2500 mm, 59.5000 mm): Footprint R335
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(164.5000 mm, 56.4500 mm): Footprint R308B
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(33.6000 mm, 51.4000 mm): Footprint C116
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.0000 mm, 76.2500 mm): Footprint C101
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(157.0000 mm, 57.2500 mm): Footprint C341
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(112.7500 mm, 74.7500 mm): Footprint C209
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(166.2500 mm, 70.2050 mm): Footprint R354
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(18.4000 mm, 24.2000 mm): Footprint R401
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(145.3000 mm, 57.8000 mm): Footprint R320
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(167.8000 mm, 75.3000 mm): Footprint D301
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(96.1000 mm, 51.4000 mm): Footprint C215
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(109.4000 mm, 45.0000 mm): Footprint FB201
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(171.0500 mm, 60.1000 mm): Footprint T301
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(4.2500 mm, 55.2500 mm): Footprint R129
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(39.8000 mm, 67.5000 mm): Footprint R146
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(102.8000 mm, 60.2725 mm): Footprint SJ243
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(163.8000 mm, 70.5000 mm): Footprint R305
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(42.2000 mm, 67.5000 mm): Footprint SJ146
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(99.6000 mm, 52.1500 mm): Footprint R240
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(76.2500 mm, 57.0000 mm): Footprint TP207
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(8.2500 mm, 66.5000 mm): Footprint R102
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.0000 mm, 37.0000 mm): Footprint R223
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(11.0000 mm, 57.2500 mm): Footprint R122
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.5000 mm, 57.0000 mm): Footprint TP302
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(155.5000 mm, 53.6500 mm): Footprint SJ353
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(85.3000 mm, 57.8000 mm): Footprint R220
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(151.8000 mm, 68.8000 mm): Footprint C349
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(87.4000 mm, 55.6000 mm): Footprint R211
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(77.0000 mm, 55.0000 mm): Footprint C236
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(10.0000 mm, 60.0000 mm): Footprint C122
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(162.8000 mm, 82.3000 mm): Footprint C347
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(25.3000 mm, 57.8000 mm): Footprint R120
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(40.0000 mm, 24.5000 mm): Footprint H401
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(157.5000 mm, 42.5000 mm): Footprint R334
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(68.5000 mm, 70.0000 mm): Footprint C205
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(163.8000 mm, 68.7500 mm): Footprint R304
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(126.5000 mm, 70.0000 mm): Footprint C306
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(37.5000 mm, 47.0000 mm): Footprint U101
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(12.0000 mm, 69.6000 mm): Footprint U102
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(66.0000 mm, 60.0000 mm): Footprint R212
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(137.7500 mm, 59.0000 mm): Footprint TP308
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(17.5000 mm, 69.5000 mm): Footprint C104
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(135.5000 mm, 69.5000 mm): Footprint C303
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(94.5000 mm, 76.5000 mm): Footprint D205
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(164.0000 mm, 37.0000 mm): Footprint R323
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(77.7500 mm, 59.0000 mm): Footprint TP208
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(90.7500 mm, 56.2500 mm): Footprint R231
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(25.1000 mm, 53.4000 mm): Footprint C123
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(102.0000 mm, 48.7000 mm): Footprint R241
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(172.7500 mm, 74.7500 mm): Footprint C309
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(143.2000 mm, 37.8000 mm): Footprint C331
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(101.1000 mm, 57.9100 mm): Footprint R208C
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(151.2000 mm, 53.6000 mm): Footprint C314
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(100.2000 mm, 60.2725 mm): Footprint SJ242
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.3000 mm, 56.4000 mm): Footprint J106
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(102.2000 mm, 67.5000 mm): Footprint SJ246
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(99.8000 mm, 67.5000 mm): Footprint R246
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(137.0000 mm, 55.0000 mm): Footprint C336
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(32.0000 mm, 59.0000 mm): Footprint U108
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.8000 mm, 63.8000 mm): Footprint R145
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(66.5000 mm, 70.0000 mm): Footprint C206
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(171.0000 mm, 34.7500 mm): Footprint R356
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(68.0000 mm, 60.0000 mm): Footprint R213
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(97.0000 mm, 57.2500 mm): Footprint C241
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(68.0000 mm, 57.2500 mm): Footprint R221
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(160.2000 mm, 61.2050 mm): Footprint R342
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(132.0000 mm, 75.0000 mm): Footprint L302
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(47.8000 mm, 37.6000 mm): Footprint Q104
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(34.0000 mm, 81.0000 mm): Footprint J101
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(43.8000 mm, 68.7500 mm): Footprint R104
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(63.2500 mm, 57.0000 mm): Footprint TP201
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(167.8000 mm, 37.6000 mm): Footprint Q304
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(162.8000 mm, 61.2050 mm): Footprint R343
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(102.8000 mm, 61.2050 mm): Footprint R243
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(111.6000 mm, 65.4500 mm): Footprint C244
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(153.6000 mm, 51.4000 mm): Footprint C316
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(150.2000 mm, 35.4000 mm): Footprint J305
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(154.5000 mm, 76.5000 mm): Footprint D305
+[lib_footprint_issues]: The current configuration does not include the library 'SonarPod'.
+    Local override; Severity: warning
+    @(160.2000 mm, 60.2725 mm): Footprint SJ342
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(46.2500 mm, 70.2050 mm): Footprint R154
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(160.2000 mm, 63.8000 mm): Footprint R344
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(104.5000 mm, 34.0000 mm): Footprint R258
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.1000 mm, 53.4000 mm): Footprint R115
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(131.2000 mm, 45.0000 mm): Footprint U305
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(15.2500 mm, 61.5000 mm): Footprint R157
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(155.4000 mm, 32.0000 mm): Line on Edge.Cuts
+    @(154.9000 mm, 33.4000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(155.4000 mm, 32.0000 mm): Line on Edge.Cuts
+    @(145.5000 mm, 33.4000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(95.4000 mm, 32.0000 mm): Line on Edge.Cuts
+    @(94.9000 mm, 33.4000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(95.4000 mm, 32.0000 mm): Line on Edge.Cuts
+    @(85.5000 mm, 33.4000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(35.4000 mm, 32.0000 mm): Line on Edge.Cuts
+    @(34.9000 mm, 33.4000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(35.4000 mm, 32.0000 mm): Line on Edge.Cuts
+    @(25.5000 mm, 33.4000 mm): Line on F.Silkscreen
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(47.8000 mm, 78.9500 mm): Footprint C150
+    @(47.8000 mm, 75.3000 mm): Footprint D101
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(47.8000 mm, 78.9500 mm): Footprint C150
+    @(50.8000 mm, 80.0000 mm): Footprint D109A
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(160.3000 mm, 44.0000 mm): Footprint C311
+    @(157.5000 mm, 47.0000 mm): Footprint U301
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(171.5000 mm, 37.7000 mm): Footprint D310
+    @(167.8000 mm, 37.6000 mm): Footprint Q304
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(171.5000 mm, 37.7000 mm): Footprint D310
+    @(175.4000 mm, 34.6000 mm): Footprint H303
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(22.2500 mm, 59.5000 mm): Footprint R135
+    @(25.2000 mm, 59.6000 mm): Footprint C121
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(115.4000 mm, 34.6000 mm): Footprint H203
+    @(111.5000 mm, 37.7000 mm): Footprint D210
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(159.6000 mm, 52.1500 mm): Footprint R340
+    @(161.6000 mm, 54.4500 mm): Footprint R352
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(107.7000 mm, 54.2000 mm): Footprint R251
+    @(111.0500 mm, 60.1000 mm): Footprint T201
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(47.7000 mm, 54.2000 mm): Footprint R151
+    @(51.0500 mm, 60.1000 mm): Footprint T101
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(145.2000 mm, 59.6000 mm): Footprint C321
+    @(142.2500 mm, 59.5000 mm): Footprint R335
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(107.8000 mm, 78.9500 mm): Footprint C250
+    @(110.8000 mm, 80.0000 mm): Footprint D209A
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(107.8000 mm, 78.9500 mm): Footprint C250
+    @(107.8000 mm, 75.3000 mm): Footprint D201
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(167.8000 mm, 78.9500 mm): Footprint C350
+    @(167.8000 mm, 75.3000 mm): Footprint D301
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(167.8000 mm, 78.9500 mm): Footprint C350
+    @(170.8000 mm, 80.0000 mm): Footprint D309A
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(55.4000 mm, 34.6000 mm): Footprint H103
+    @(51.5000 mm, 37.7000 mm): Footprint D110
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(39.6000 mm, 52.1500 mm): Footprint R140
+    @(41.6000 mm, 54.4500 mm): Footprint R152
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(162.0900 mm, 45.3000 mm): Footprint C317
+    @(163.0800 mm, 45.3000 mm): Footprint R362
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(165.3000 mm, 61.6000 mm): Footprint C343
+    @(171.0500 mm, 60.1000 mm): Footprint T301
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(102.0900 mm, 45.3000 mm): Footprint C217
+    @(103.0800 mm, 45.3000 mm): Footprint R262
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(171.0500 mm, 60.1000 mm): Footprint T301
+    @(167.7000 mm, 54.2000 mm): Footprint R351
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(99.6000 mm, 52.1500 mm): Footprint R240
+    @(101.6000 mm, 54.4500 mm): Footprint R252
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(162.8000 mm, 82.3000 mm): Footprint C347
+    @(167.1000 mm, 82.4000 mm): Footprint D309B
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(37.5000 mm, 47.0000 mm): Footprint U101
+    @(40.3000 mm, 44.0000 mm): Footprint C111
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(32.0000 mm, 59.0000 mm): Footprint U108
+    @(28.3000 mm, 57.8000 mm): Footprint C132
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(47.8000 mm, 37.6000 mm): Footprint Q104
+    @(51.5000 mm, 37.7000 mm): Footprint D110
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(150.2000 mm, 35.4000 mm): Footprint J305
+    @(157.4000 mm, 38.2000 mm): Footprint U309
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(152.0000 mm, 59.0000 mm): Footprint U308
+    @(148.3000 mm, 57.8000 mm): Footprint C332
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(37.4000 mm, 38.2000 mm): Footprint U109
+    @(30.2000 mm, 35.4000 mm): Footprint J105
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(85.2000 mm, 59.6000 mm): Footprint C221
+    @(82.2500 mm, 59.5000 mm): Footprint R235
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(97.5000 mm, 47.0000 mm): Footprint U201
+    @(100.3000 mm, 44.0000 mm): Footprint C211
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(111.0500 mm, 60.1000 mm): Footprint T201
+    @(105.3000 mm, 61.6000 mm): Footprint C243
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(47.1000 mm, 82.4000 mm): Footprint D109B
+    @(42.8000 mm, 82.3000 mm): Footprint C147
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(43.0800 mm, 45.3000 mm): Footprint R162
+    @(42.0900 mm, 45.3000 mm): Footprint C117
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(92.0000 mm, 59.0000 mm): Footprint U208
+    @(88.3000 mm, 57.8000 mm): Footprint C232
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(51.0500 mm, 60.1000 mm): Footprint T101
+    @(45.3000 mm, 61.6000 mm): Footprint C143
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(102.8000 mm, 82.3000 mm): Footprint C247
+    @(107.1000 mm, 82.4000 mm): Footprint D209B
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(97.4000 mm, 38.2000 mm): Footprint U209
+    @(90.2000 mm, 35.4000 mm): Footprint J205
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(111.5000 mm, 37.7000 mm): Footprint D210
+    @(107.8000 mm, 37.6000 mm): Footprint Q204
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

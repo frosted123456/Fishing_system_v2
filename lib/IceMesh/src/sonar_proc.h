@@ -333,7 +333,7 @@ class SonarProc {
     sm[0] = c[0]; sm[N - 1] = c[N - 1];
     for (int i = 1; i < N - 1; i++) sm[i] = static_cast<float>((static_cast<sreal>(c[i - 1]) + static_cast<sreal>(c[i]) + static_cast<sreal>(c[i + 1])) / R(3));
     Peak* pk_ = S.peaks; int np = 0; uint16_t long_echoes = 0;
-    // D127 knob det 1 (experimental): a peak is a fish candidate when its echo stands out from the LEARNED SCENE at
+    // D127 knob det 1 (D217: default, and the classic test below runs too): a peak is a fish candidate when its echo stands out from the LEARNED SCENE at
     // that depth (static_ / sig_: per-bin level and spread, learned without the tracked targets) by a matched-filter
     // statistic: the excess power over the scene summed under the hump of one target (power weights), divided by the
     // scene's own fluctuation under the same hump (constant false alarm rate, like radar CFAR). It replaces "snr over
@@ -348,43 +348,59 @@ class SonarProc {
     float* mf = S.vpix;   // free until the display values below
     if (det1) {
       static const sreal HM[5] = {R(0.3364), R(0.7396), R(1), R(0.7744), R(0.3136)};   // hump^2 (power), 5 bins around its peak
+      // D217: the scene's fluctuation counted as at least 1 dB. A very steady floor (WROOM: 6 samples per bin, 4 bursts
+      // averaged) learned ~0.3 dB, about one code: two-code ripples then passed the 5 dB ratio and made false targets on
+      // 122 of 314 pings of the 15 Nov air recording (window forced to 11 m); 18 with the floor, all on a real echo.
+      const sreal SIG_MIN = R(1.0);
       for (int i = 0; i < N; i++) mf[i] = -100.f;
       for (int i = std::max(2, i0 - 1); i < std::min(N - 2, i1 + 1); i++) {
         sreal A = R(0), Nn = R(0);
         for (int k = -2; k <= 2; k++) { const int j = i + k; const sreal ps = db2p(static_cast<sreal>(static_[j]));
           const sreal ex = static_cast<sreal>(lin[j]) - ps; A += HM[k + 2] * (ex > R(0) ? ex : R(0));
-          Nn += HM[k + 2] * ps * (db2p(static_cast<sreal>(sig_[j])) - R(1)); }
+          Nn += HM[k + 2] * ps * (db2p(std::max(static_cast<sreal>(sig_[j]), SIG_MIN)) - R(1)); }
         mf[i] = static_cast<float>(R(10) * std::log10(R(1) + A / std::max(Nn, R(1e-20))));
       }
     }
+    // D217: det 1 = the matched-filter test OR the classic test (union). The scene learns whatever holds still (the bait
+    // and a fish present at start-up during the warm-up, anything labelled cover later), and the matched filter then sees
+    // no excess there: alone, det 1 lost a steady fish (18 / 50 pings) and the bait (40 / 400). The classic test (snr over
+    // the noise floor + prominence, from the ring-down end) keeps every target det 0 reports; det 1 only ADDS the weak
+    // echoes that stand out from the scene. det 0 is unchanged (same code path, same window, same echo-length test).
+    const int i0c = std::max(iDead, rEnd);   // the classic search start (D90), also for the classic half of det 1
     for (int i = i0; i < i1; i++) {
-      if (det1) {
-        if (!(mf[i] >= mf[i - 1] && mf[i] > mf[i + 1])) continue;
-        if (static_cast<sreal>(mf[i]) < R(prm[P_SNR_DB]) * R(0.5)) continue;
-      } else {
-      if (!(sm[i] >= sm[i - 1] && sm[i] > sm[i + 1])) continue;
-      const sreal snr = static_cast<sreal>(d[i]) - nf; if (snr < R(prm[P_SNR_DB])) continue;
-      sreal mn = R(1e30);
-      for (int k = -6; k <= 6; k++) { const int j = i + k; if (j >= 0 && j < N && static_cast<sreal>(sm[j]) < mn) mn = sm[j]; }
-      if (static_cast<sreal>(sm[i]) - mn < R(prm[P_PROM_DB])) continue;
+      bool hit1 = false, hitC = false;
+      if (det1) hit1 = mf[i] >= mf[i - 1] && mf[i] > mf[i + 1] && static_cast<sreal>(mf[i]) >= R(prm[P_SNR_DB]) * R(0.5);
+      if (i >= i0c && sm[i] >= sm[i - 1] && sm[i] > sm[i + 1]) {
+        const sreal snr = static_cast<sreal>(d[i]) - nf;
+        if (snr >= R(prm[P_SNR_DB])) {
+          sreal mn = R(1e30);
+          for (int k = -6; k <= 6; k++) { const int j = i + k; if (j >= 0 && j < N && static_cast<sreal>(sm[j]) < mn) mn = sm[j]; }
+          hitC = static_cast<sreal>(sm[i]) - mn >= R(prm[P_PROM_DB]);
+        }
       }
+      if (!hit1 && !hitC) continue;
       const sreal A = sm[i - 1], B = sm[i], Cc = sm[i + 1], den = A - R(2) * B + Cc;
       const sreal dl = den < R(0) ? clampr(R(0.5) * (A - Cc) / den, R(-0.5), R(0.5)) : R(0);
       if (prm[P_ECHOLEN]) {   // D57 single-echo test (Echoview single-beam SED): echo length 6 dB below the peak
-        const sreal top = static_cast<sreal>(d[i]) - R(6);
+        const sreal maxLen = (pulse_m + BIN_M()) * R(prm[P_ECHOLEN] / 10.0);
         // scan kept inside the search window: the ring-down (left) and the bottom echo (right) are not this echo
-        int l6 = i, r6 = i;
-        if (det1) {   // D127: a weak echo's -6 dB level is inside the noise: measure the excess over the scene instead
+        bool okC = false, ok1 = false;
+        if (hitC) {   // classic: -6 dB width of the echo itself, inside the classic window
+          const sreal top = static_cast<sreal>(d[i]) - R(6);
+          int l6 = i, r6 = i;
+          while (l6 > i0c && static_cast<sreal>(d[l6 - 1]) > top) l6--;
+          while (r6 + 1 < i1 && static_cast<sreal>(d[r6 + 1]) > top) r6++;
+          okC = static_cast<sreal>(r6 - l6 + 1) * BIN_M() <= maxLen;
+        }
+        if (hit1 && !okC) {   // D127: a weak echo's -6 dB level is inside the noise: measure the excess over the scene instead
           auto exs = [&](int j) { return static_cast<sreal>(lin[j]) - db2p(static_cast<sreal>(static_[j])); };
           const sreal t4 = R(0.25) * exs(i);
+          int l6 = i, r6 = i;
           while (l6 > i0 && exs(l6 - 1) > t4) l6--;
           while (r6 + 1 < i1 && exs(r6 + 1) > t4) r6++;
-        } else {
-        while (l6 > i0 && static_cast<sreal>(d[l6 - 1]) > top) l6--;
-        while (r6 + 1 < i1 && static_cast<sreal>(d[r6 + 1]) > top) r6++;
+          ok1 = static_cast<sreal>(r6 - l6 + 1) * BIN_M() <= maxLen;
         }
-        const sreal len = static_cast<sreal>(r6 - l6 + 1) * BIN_M();
-        if (len > (pulse_m + BIN_M()) * R(prm[P_ECHOLEN] / 10.0)) { long_echoes++; continue; }
+        if (!okC && !ok1) { long_echoes++; continue; }
       }
       int l = i; while (l > 0 && static_cast<sreal>(sm[l - 1]) > B - R(3)) l--;
       int r = i; while (r < N - 1 && static_cast<sreal>(sm[r + 1]) > B - R(3)) r++;

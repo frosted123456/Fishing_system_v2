@@ -49,7 +49,8 @@ enum ParamId : uint8_t {
   P_FTRIM,           // D111: burst frequency of the 200 kHz mode, 180 + ftrim kHz (20 = 200 kHz); 190 / 210 = -/+10 kHz. Set by TUNE
   P_DRIVE,           // D118: 0 = direct drive (internal H-bridge), 1 = transformer (PRE_DRIVER_MODE: OUTA/OUTB drive two external FETs)
   P_SHARP,           // D126: echogram line 0 = raw, 1 = sharpened on the hub (deconvolved), 2 = sharpened + doublet split (experimental)
-  P_DET,             // D127: fish detector 0 = peak over the noise floor + prominence (prototype), 1 = scene CFAR + matched filter (experimental)
+  P_DET,             // D127: fish detector 0 = peak over the noise floor + prominence (prototype), 1 = that classic test OR a scene CFAR
+                     //      + matched filter (D217: the union; default 1 since D217)
   P_ECHO_MODE,       // D133: echogram line 0 = raw cells (66 B), 1 = echo marks (baseline + one entry per echo, 14-35 B) with a raw line every 10th;
                      // D142: 2 = "show all": raw cells every line, 16 levels spent on 0-46 dB with 1 dB steps to 6 dB, not sharpened
   P_COUNT
@@ -89,7 +90,7 @@ inline const ParamInfo& paramInfo(uint8_t id) {
     {"ftrim", "Burst frequency", 0, 40, 19, "180 + kHz (20 = 200 kHz)"},   // D113: TUNE 07nov 15:15, peak 198.8 kHz (parabola through 196-200), -3 dB band 196-202 kHz
     {"drive", "Drive stage", 0, 1, 0, "0 direct 1 transformer (pod v0.8 option)"},
     {"sharp", "Sharpened echogram", 0, 2, 2, "0 raw (legacy) 1 sharpened 2 + doublet split"},   // D126; D128: default 2 (was 0)
-    {"det", "Fish detector", 0, 1, 0, "0 classic 1 adaptive + matched filter (experimental: a still target fades)"},   // D127; D128: stays 0 (a fish holding still under the bait was lost)
+    {"det", "Fish detector", 0, 1, 1, "0 classic 1 classic + adaptive matched filter (finds weaker echoes, keeps still ones)"},   // D127; D128: was 0 (det 1 lost a fish holding still); D217: union with the classic test, default 1
     {"echo", "Echogram sent as", 0, 2, 1, "0 raw cells (legacy) 1 echo marks + HD line 2 show all (HD line from the floor)"},   // D133; D135: default 1 (was 0)
   };
   return T[id < P_COUNT ? id : 0];

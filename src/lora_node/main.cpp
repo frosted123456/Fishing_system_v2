@@ -311,7 +311,10 @@ void setup() {
   DEBUG_PRINTLN(F("User button (GPIO0) enabled for silencing"));
   packnvs::begin();   // D205
   #if BTN_PIN >= 0
-  if (currentRole != ROLE_GATEWAY_OFFSHORE) packnvs::bootGesture(BTN_PIN, LED_PIN, [] { esp_task_wdt_reset(); });   // held at power-on = new pack
+  if (currentRole != ROLE_GATEWAY_OFFSHORE) {   // held 3 s at power-on = new pack
+    if (otaBootPackGesture()) packnvs::renew("button held at power-on");   // D219: the hold was timed by otaBootCheck() (it runs first and shares the button)
+    else packnvs::bootGesture(BTN_PIN, LED_PIN, [] { esp_task_wdt_reset(); });
+  }
   #endif
   if (currentRole != ROLE_GATEWAY_OFFSHORE) setupArmButton();   // v2 (D61): arming button of the hub's own hole
   gpsSetup();   // D73: chalet GPS (UART1)
